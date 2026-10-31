@@ -112,15 +112,17 @@
 
     /* Obsidian App Titlebar */
     .obs-titlebar {
-      height: 40px;
+      min-height: 40px;
       background: var(--obs-bg-sidebar);
       border-bottom: 1px solid var(--obs-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      padding: 6px 12px;
       user-select: none;
       z-index: 100;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .obs-titlebar-left {
