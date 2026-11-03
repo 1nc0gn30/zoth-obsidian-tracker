@@ -358,7 +358,7 @@ async function main() {
   await captureFrames(16); // 1.6s
 
   // Save Step-by-Step UI How-To Screenshots from Stages 3, 4, and 6
-  const attachDir = '/home/zoth/Documents/Obsidian Vault/attachments/tools';
+  const attachDir = '~/Documents/Obsidian Vault/attachments/tools';
   try {
     const f1 = path.join(TMP_FRAMES, 'frame_00042.jpg');
     const f2 = path.join(TMP_FRAMES, 'frame_00062.jpg');

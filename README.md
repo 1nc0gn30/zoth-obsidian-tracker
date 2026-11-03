@@ -5,7 +5,7 @@
 [![Obsidian Vault](https://img.shields.io/badge/Vault-1%2C768%2B_Notes_%C2%B7_19_Canvases_%C2%B7_22_Bases-7C3AED?style=for-the-badge)](http://127.0.0.1:8151)
 [![Verified Tools](https://img.shields.io/badge/Verified-72%2F72_PASS-38BDF8?style=for-the-badge)](http://127.0.0.1:8151)
 
-**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`/home/zoth/Documents/Obsidian Vault`) across **1,768+ Markdown notes**, **19 JSON Canvas 1.0 boards (`.canvas`)**, **22 Obsidian Relational Bases (`.base`)**, and **72 verified open-access developer & security tools**.
+**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`~/Documents/Obsidian Vault`) across **1,768+ Markdown notes**, **19 JSON Canvas 1.0 boards (`.canvas`)**, **22 Obsidian Relational Bases (`.base`)**, and **72 verified open-access developer & security tools**.
 
 ---
 
@@ -13,7 +13,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph Vault["Obsidian Second Brain Vault (/home/zoth/Documents/Obsidian Vault)"]
+    subgraph Vault["Obsidian Second Brain Vault (~/Documents/Obsidian Vault)"]
         A["72 Tool Verification Notes (Studio/Tools/*.md)"]
         B["Canon & Karpathy LLM Wiki (00 Home.md, 06-Wiki/*.md)"]
         C["19 JSON Canvas 1.0 Boards (*.canvas, Maps/*.canvas)"]

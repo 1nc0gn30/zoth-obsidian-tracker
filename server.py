@@ -9,7 +9,7 @@ import argparse
 import subprocess
 import urllib.request
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 ATTACH_DIR = os.path.join(VAULT_DIR, "attachments/tools")
 PUBLIC_DIR = os.path.join(os.path.dirname(__file__), "public")

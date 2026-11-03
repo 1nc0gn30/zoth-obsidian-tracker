@@ -18,10 +18,10 @@ import shutil
 import subprocess
 from PIL import Image, ImageDraw, ImageFont
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 ATTACH_DIR = os.path.join(VAULT_DIR, "attachments/tools")
-CHROOT_BIN_DIR = "/home/zoth/NullAITech/zoth-os/config/includes.chroot/usr/local/bin"
+CHROOT_BIN_DIR = "~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin"
 LOCAL_BIN_DIR = os.path.expanduser("~/.local/bin")
 
 os.makedirs(ATTACH_DIR, exist_ok=True)

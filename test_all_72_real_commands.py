@@ -9,7 +9,7 @@ import re
 import glob
 import subprocess
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 
 ANSI_RE = re.compile(r'\x1b\[[0-9;]*[a-zA-Z]')

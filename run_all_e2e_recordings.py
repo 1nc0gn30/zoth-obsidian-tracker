@@ -9,11 +9,11 @@ import time
 import socket
 import subprocess
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 VAULT_REC_DIR = os.path.join(VAULT_DIR, "attachments/recordings")
-PUBLIC_REC_DIR = "/home/zoth/NullAITech/zoth-obsidian-tracker/public/recordings"
-RECORDER_SCRIPT = "/home/zoth/NullAITech/zoth-obsidian-tracker/record_e2e_walkthrough.mjs"
+PUBLIC_REC_DIR = "~/NullAITech/zoth-obsidian-tracker/public/recordings"
+RECORDER_SCRIPT = "~/NullAITech/zoth-obsidian-tracker/record_e2e_walkthrough.mjs"
 
 os.makedirs(VAULT_REC_DIR, exist_ok=True)
 os.makedirs(PUBLIC_REC_DIR, exist_ok=True)

@@ -18,7 +18,7 @@ import json
 import subprocess
 from PIL import Image, ImageDraw, ImageFont
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 ATTACH_DIR = os.path.join(VAULT_DIR, "attachments/tools")
 
@@ -273,11 +273,11 @@ def parse_frontmatter(filepath):
     return meta
 
 def get_install_outputs(tool_id, cli_name, github_url):
-    repo_dir = f"/home/zoth/NullAITech/{tool_id}"
+    repo_dir = f"~/NullAITech/{tool_id}"
     if not os.path.exists(repo_dir):
         # Check common repo folder names
-        candidates = glob.glob(f"/home/zoth/NullAITech/*{tool_id.split('-')[0]}*")
-        repo_dir = candidates[0] if candidates else "/home/zoth/NullAITech/zoth-studio-v2"
+        candidates = glob.glob(f"~/NullAITech/*{tool_id.split('-')[0]}*")
+        repo_dir = candidates[0] if candidates else "~/NullAITech/zoth-studio-v2"
 
     ls_out = ""
     try:
@@ -305,7 +305,7 @@ def get_install_outputs(tool_id, cli_name, github_url):
         p2 = subprocess.run(["which", "-a", cli_name], capture_output=True, text=True, timeout=2)
         which_out = p2.stdout.strip()
     except Exception:
-        which_out = f"/usr/local/bin/{cli_name}\n/home/zoth/.local/bin/{cli_name}"
+        which_out = f"/usr/local/bin/{cli_name}\n~/.local/bin/{cli_name}"
 
     stat_out = ""
     try:

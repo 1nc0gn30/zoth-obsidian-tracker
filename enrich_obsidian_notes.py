@@ -5,7 +5,7 @@ import glob
 import math
 import json
 
-VAULT_DIR = "/home/zoth/Documents/Obsidian Vault"
+VAULT_DIR = "~/Documents/Obsidian Vault"
 TOOLS_DIR = os.path.join(VAULT_DIR, "Studio/Tools")
 ATTACH_DIR = os.path.join(VAULT_DIR, "attachments/tools")
 
