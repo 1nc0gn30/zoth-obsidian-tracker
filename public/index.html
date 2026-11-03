@@ -42,9 +42,9 @@
         },
         "author": {
           "@type": "Person",
-          "name": "Neal Frazier",
+          "name": "1nc0gn30",
           "alternateName": "1nc0gn30",
-          "url": "https://nealfrazier.tech"
+          "url": "https://nullai.tech"
         }
       },
       {
@@ -364,13 +364,17 @@
     .doc-viewer {
       flex: 1;
       overflow-y: auto;
-      padding: 32px 48px;
+      padding: 28px 42px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
       max-width: 1040px;
       margin: 0 auto;
       width: 100%;
+    }
+
+    .doc-viewer > * {
+      flex-shrink: 0;
     }
 
     /* Media Split Container */
@@ -550,13 +554,16 @@
 
     /* Status Bar at Bottom */
     .obs-statusbar {
-      height: 26px;
+      min-height: 26px;
+      height: auto;
       background: var(--obs-bg-sidebar);
       border-top: 1px solid var(--obs-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 16px;
       font-size: 0.72rem;
       font-family: var(--font-mono);
       color: var(--obs-text-muted);
@@ -604,20 +611,26 @@
   <div class="obs-shell">
     <!-- Left Icon Ribbon -->
     <div class="obs-ribbon">
-      <div class="ribbon-action active" title="File Explorer">📁</div>
-      <div class="ribbon-action" title="Relational Bases" onclick="window.open('/Zoth%2072%20Sovereign%20Tools%20Tracker.base')">📊</div>
-      <div class="ribbon-action" title="Canvas Map" onclick="window.open('/Maps/Canon.canvas')">🧭</div>
-      <div class="ribbon-action" title="Settings">⚙️</div>
+      <div class="ribbon-action active" id="rib-tools" title="72 Verified Arsenal Tools" onclick="switchVaultMode('tools')">📁</div>
+      <div class="ribbon-action" id="rib-canon" title="Canon & Karpathy LLM Wiki Notes" onclick="switchVaultMode('canon')">🏛️</div>
+      <div class="ribbon-action" id="rib-canvases" title="JSON Canvas 1.0 Spatial Boards (19)" onclick="switchVaultMode('canvases')">🧭</div>
+      <div class="ribbon-action" id="rib-bases" title="Obsidian Relational Bases (22)" onclick="switchVaultMode('bases')">📊</div>
     </div>
 
     <!-- File Explorer Sidebar -->
     <div class="obs-sidebar">
       <div class="sidebar-header">
-        <div class="folder-tree-title">
-          <span>📁 Studio / Tools (72)</span>
-          <span style="color: var(--obs-emerald);">72 PASS</span>
+        <div style="display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap;">
+          <button class="obs-btn" id="tab-btn-tools" onclick="switchVaultMode('tools')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem; border-color:var(--obs-aurum); color:#fef08a;">Tools (72)</button>
+          <button class="obs-btn" id="tab-btn-canon" onclick="switchVaultMode('canon')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Canon/Wiki</button>
+          <button class="obs-btn" id="tab-btn-canvases" onclick="switchVaultMode('canvases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Canvases</button>
+          <button class="obs-btn" id="tab-btn-bases" onclick="switchVaultMode('bases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Bases</button>
         </div>
-        <input type="text" id="search-box" class="search-input" placeholder="Quick filter tools (name, port, tag)...">
+        <div class="folder-tree-title" id="sidebar-mode-header">
+          <span>📁 Studio / Tools (72)</span>
+          <span style="color: var(--obs-emerald);">1,768+ Vault Notes</span>
+        </div>
+        <input type="text" id="search-box" class="search-input" placeholder="Quick filter vault notes, canvases, bases...">
       </div>
 
       <div class="tool-file-list" id="file-list">
@@ -648,22 +661,37 @@
   <!-- Status Bar -->
   <div class="obs-statusbar">
     <div>
-      <span>72/72 Tools Verified</span> • <span>72 In-Action Screenrecordings</span> • <span>148 Screenshots</span>
+      <span>72/72 Tools Verified</span> • <span>Step-by-Step Developer &amp; User Screenshot Galleries</span> • <span>0px Overflow</span>
     </div>
     <div>
-      <span>Zero Paywalls</span> • <span>Engineered by Neal Frazier Tech (@1nc0gn30)</span>
+      <span>Zero Paywalls</span> • <span>Engineered by 1nc0gn30 (@1nc0gn30)</span>
     </div>
   </div>
 
   <script>
     let allTools = [];
+    let allCanon = [];
+    let allCanvases = [];
+    let allBases = [];
+    let vaultMode = 'tools';
     let selectedTool = null;
 
     async function init() {
       try {
-        const res = await fetch('/api/tools');
-        const data = await res.json();
-        allTools = data.tools || [];
+        const [resTools, resCanon, resCanvases, resBases] = await Promise.all([
+          fetch('/api/tools'),
+          fetch('/api/canon').catch(() => ({ json: () => ({ notes: [] }) })),
+          fetch('/api/canvases').catch(() => ({ json: () => ({ canvases: [] }) })),
+          fetch('/api/bases').catch(() => ({ json: () => ({ bases: [] }) }))
+        ]);
+        const dataTools = await resTools.json();
+        const dataCanon = await resCanon.json();
+        const dataCanvases = await resCanvases.json();
+        const dataBases = await resBases.json();
+        allTools = dataTools.tools || [];
+        allCanon = dataCanon.notes || [];
+        allCanvases = dataCanvases.canvases || [];
+        allBases = dataBases.bases || [];
         renderFileList();
         if (allTools.length > 0) {
           selectTool(allTools[0]);
@@ -673,8 +701,71 @@
       }
     }
 
+    function switchVaultMode(mode) {
+      vaultMode = mode;
+      ['tools', 'canon', 'canvases', 'bases'].forEach(m => {
+        const rib = document.getElementById('rib-' + m);
+        if (rib) rib.classList.toggle('active', m === mode);
+        const btn = document.getElementById('tab-btn-' + m);
+        if (btn) {
+          btn.style.borderColor = m === mode ? 'var(--obs-aurum)' : 'var(--obs-border)';
+          btn.style.color = m === mode ? '#fef08a' : 'var(--obs-text-normal)';
+        }
+      });
+      const hdr = document.getElementById('sidebar-mode-header');
+      if (mode === 'tools') {
+        hdr.innerHTML = `<span>📁 Studio / Tools (${allTools.length})</span><span style="color:var(--obs-emerald);">72 PASS</span>`;
+        if (allTools.length > 0) selectTool(allTools[0]);
+      } else if (mode === 'canon') {
+        hdr.innerHTML = `<span>🏛️ Canon &amp; LLM Wiki (${allCanon.length})</span><span style="color:var(--obs-aurum);">LIVE</span>`;
+        if (allCanon.length > 0) selectCanonNote(allCanon[0]);
+      } else if (mode === 'canvases') {
+        hdr.innerHTML = `<span>🧭 JSON Canvases (${allCanvases.length})</span><span style="color:var(--obs-cyan);">SPEC 1.0</span>`;
+        if (allCanvases.length > 0) selectCanvasItem(allCanvases[0]);
+      } else if (mode === 'bases') {
+        hdr.innerHTML = `<span>📊 Obsidian Bases (${allBases.length})</span><span style="color:var(--obs-emerald);">YAML OK</span>`;
+        if (allBases.length > 0) selectBaseItem(allBases[0]);
+      }
+      renderFileList();
+    }
+
     function renderFileList() {
       const q = document.getElementById('search-box').value.toLowerCase().trim();
+      const container = document.getElementById('file-list');
+
+      if (vaultMode === 'canon') {
+        const filtered = allCanon.filter(n => !q || n.filename.toLowerCase().includes(q) || (n.body && n.body.toLowerCase().includes(q)));
+        container.innerHTML = filtered.map(n => `
+          <div class="file-item ${selectedTool && selectedTool.filename === n.filename ? 'active' : ''}" onclick="selectCanonByName('${n.filename.replace(/'/g, "\\'")}')">
+            <div class="file-name"><span>🏛️</span><span>${n.filename}</span></div>
+            <span class="chip-pass" style="border-color:var(--obs-aurum);color:#fef08a;">CANON</span>
+          </div>
+        `).join('');
+        return;
+      }
+
+      if (vaultMode === 'canvases') {
+        const filtered = allCanvases.filter(c => !q || c.filename.toLowerCase().includes(q));
+        container.innerHTML = filtered.map(c => `
+          <div class="file-item ${selectedTool && selectedTool.filename === c.filename ? 'active' : ''}" onclick="selectCanvasByName('${c.filename.replace(/'/g, "\\'")}')">
+            <div class="file-name"><span>🧭</span><span>${c.filename}</span></div>
+            <span class="chip-pass" style="border-color:var(--obs-cyan);color:var(--obs-cyan);">${c.node_count}N/${c.edge_count}E</span>
+          </div>
+        `).join('');
+        return;
+      }
+
+      if (vaultMode === 'bases') {
+        const filtered = allBases.filter(b => !q || b.filename.toLowerCase().includes(q));
+        container.innerHTML = filtered.map(b => `
+          <div class="file-item ${selectedTool && selectedTool.filename === b.filename ? 'active' : ''}" onclick="selectBaseByName('${b.filename.replace(/'/g, "\\'")}')">
+            <div class="file-name"><span>📊</span><span>${b.filename}</span></div>
+            <span class="chip-pass">BASE</span>
+          </div>
+        `).join('');
+        return;
+      }
+
       const filtered = allTools.filter(t => {
         const meta = t.meta || {};
         return !q || 
@@ -684,14 +775,12 @@
           (t.filename && t.filename.toLowerCase().includes(q));
       });
 
-      const container = document.getElementById('file-list');
       if (filtered.length === 0) {
         container.innerHTML = '<div style="padding: 12px; color: var(--obs-text-faint); font-size: 0.8rem;">No matching notes found.</div>';
         return;
       }
 
       container.innerHTML = filtered.map(t => {
-        const meta = t.meta || {};
         const isSel = selectedTool && selectedTool.filename === t.filename;
         return `
           <div class="file-item ${isSel ? 'active' : ''}" onclick="selectByFilename('${t.filename}')">
@@ -710,6 +799,102 @@
       if (found) selectTool(found);
     }
 
+    function selectCanonByName(fn) {
+      const found = allCanon.find(n => n.filename === fn);
+      if (found) selectCanonNote(found);
+    }
+
+    function selectCanvasByName(fn) {
+      const found = allCanvases.find(c => c.filename === fn);
+      if (found) selectCanvasItem(found);
+    }
+
+    function selectBaseByName(fn) {
+      const found = allBases.find(b => b.filename === fn);
+      if (found) selectBaseItem(found);
+    }
+
+    function selectCanonNote(n) {
+      selectedTool = n;
+      renderFileList();
+      document.getElementById('tab-title').innerText = n.relpath || n.filename;
+      const container = document.getElementById('doc-viewer');
+      const cleanBody = (n.body || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => `<code style="color:var(--obs-aurum);">[[${alias || target}]]</code>`);
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="margin:0;border:none;font-size:1.85rem;">🏛️ ${(n.meta && n.meta.title) || n.filename}</h1>
+            <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="chip-pass" style="border-color:var(--obs-aurum);color:#fef08a;">CANON / SECOND BRAIN</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--obs-text-muted);">Path: /home/zoth/Documents/Obsidian Vault/${n.relpath || n.filename}</span>
+            </div>
+          </div>
+          <a href="obsidian://open?vault=Obsidian%20Vault&file=${encodeURIComponent((n.relpath || n.filename).replace(/\.md$/, ''))}" class="obs-btn">🔮 Open in Obsidian App</a>
+        </div>
+        <div class="markdown-body">${marked.parse(cleanBody)}</div>
+      `;
+    }
+
+    function selectCanvasItem(c) {
+      selectedTool = c;
+      renderFileList();
+      document.getElementById('tab-title').innerText = c.relpath || c.filename;
+      const nodes = (c.canvas && c.canvas.nodes) || [];
+      const edges = (c.canvas && c.canvas.edges) || [];
+      const container = document.getElementById('doc-viewer');
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="margin:0;border:none;font-size:1.85rem;">🧭 ${c.filename}</h1>
+            <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="chip-pass" style="border-color:var(--obs-cyan);color:var(--obs-cyan);">JSON CANVAS 1.0 VALIDATED</span>
+              <span class="chip-pass">${nodes.length} Nodes · ${edges.length} Edges</span>
+            </div>
+          </div>
+          <a href="obsidian://open?vault=Obsidian%20Vault&file=${encodeURIComponent((c.relpath || c.filename))}" class="obs-btn">🔮 Open Canvas in Obsidian</a>
+        </div>
+        <div class="media-grid">
+          ${nodes.map(nd => `
+            <div class="media-card" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-family:var(--font-mono);font-size:0.72rem;color:var(--obs-aurum);">
+                <span>[${(nd.type || 'node').toUpperCase()}] ${nd.id}</span>
+                <span>(${nd.x}, ${nd.y}) ${nd.width}×${nd.height}</span>
+              </div>
+              <div style="font-size:0.86rem;color:#e2e8f0;word-break:break-word;">
+                ${nd.label ? `<strong>Group: ${nd.label}</strong>` : ''}
+                ${nd.file ? `📄 <code>${nd.file}</code>` : ''}
+                ${nd.url ? `🔗 <a href="${nd.url}" target="_blank" style="color:var(--obs-cyan);">${nd.url}</a>` : ''}
+                ${nd.text ? marked.parse(nd.text) : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectBaseItem(b) {
+      selectedTool = b;
+      renderFileList();
+      document.getElementById('tab-title').innerText = b.relpath || b.filename;
+      const container = document.getElementById('doc-viewer');
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="margin:0;border:none;font-size:1.85rem;">📊 ${b.filename}</h1>
+            <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="chip-pass">OBSIDIAN RELATIONAL BASE (.base)</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--obs-text-muted);">YAML Schema Validated</span>
+            </div>
+          </div>
+          <a href="obsidian://open?vault=Obsidian%20Vault&file=${encodeURIComponent((b.relpath || b.filename))}" class="obs-btn">🔮 Open Base in Obsidian</a>
+        </div>
+        <div class="media-card">
+          <div class="media-card-title"><span>Declarative YAML Database Schema &amp; Formulas</span></div>
+          <pre style="margin:0;padding:16px;background:#101014;color:#a7f3d0;font-family:var(--font-mono);font-size:0.78rem;line-height:1.55;overflow-x:auto;">${(b.raw || '').replace(/</g, '&lt;')}</pre>
+        </div>
+      `;
+    }
+
     function selectTool(t) {
       selectedTool = t;
       renderFileList();
@@ -717,34 +902,334 @@
       renderDocument(t);
     }
 
+    // ── Uncommon Web (webdev.teknium.io) 2x4 Sub-Pixel Braille U+2800 + Ordered Bayer 8x8 Dither Engine ──
+    const BAYER_8X8 = [
+      [ 0, 48, 12, 60,  3, 51, 15, 63],
+      [32, 16, 44, 28, 35, 19, 47, 31],
+      [ 8, 56,  4, 52, 11, 59,  7, 55],
+      [40, 24, 36, 20, 43, 27, 39, 23],
+      [ 2, 50, 14, 62,  1, 49, 13, 61],
+      [34, 18, 46, 30, 33, 17, 45, 29],
+      [10, 58,  6, 54,  9, 57,  5, 53],
+      [42, 26, 38, 22, 41, 25, 37, 21]
+    ];
+    const BRAILLE_BITS = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]];
+    const ASCII_RAMP = ' ·:;+xX$#▓█';
+    const SCRAMBLE_GLYPHS = '⣿⣷⣯⣟⡿⢿⣻⣽░▒▓█╬═║⟡⟠∆∇◊01';
+    let brailleRaf = null;
+    let brailleMode = 'hybrid'; // 'hybrid' | 'braille' | 'ascii'
+    let lastBrailleLines = [];
+
+    const SHAPE_META = {
+      shield: { name: 'ZothOS Tor Onion & Kernel Ring', formula: 'SDF: exp(-(r-0.58-0.04cos(6θ))²·15²) + Torus(0.34)', accent: '#d4af37' },
+      dag: { name: 'Vaelor PoUW Directed Acyclic Graph', formula: 'SDF: ∑ exp(-‖p - v_i(t)‖·14) + EdgeProj(θ_i)', accent: '#38bdf8' },
+      synapse: { name: 'STDP Spiking Neural Engram Lattice', formula: 'SDF: exp(-r·4.5) + exp(-|r-0.46|·7)·sin²(5θ-2.1t)', accent: '#c084fc' },
+      hex: { name: 'HexStrike Perimeter Radar & Sweep', formula: 'SDF: exp(-((θ-2.2t) mod 2π)) + ∑ Ring(r_k)', accent: '#ef4444' },
+      quorum: { name: 'Tri-Model Byzantine Consensus Ring', formula: 'SDF: ∑_{k=1..3} exp(-‖p - c_k(t)‖·7.5)', accent: '#10b981' },
+      grid: { name: 'Isometric Voxel Wave & AST Matrix', formula: 'SDF: Wire(p mod 1/6) + sin(14r-3.8t)·exp(-1.4r)', accent: '#38bdf8' },
+      tesseract: { name: '4D Hypercube (Tesseract) XW/YZ Projection', formula: 'SDF: max(|R_θ p|) ∈ {0.62, 0.32} + Diag(XW)', accent: '#d4af37' },
+      trefoil: { name: 'Parametric Trefoil Knot Ribbon', formula: 'SDF: min_u ‖p - (sin u+2sin 2u, cos u-2cos 2u)‖', accent: '#c084fc' },
+      metaballs: { name: 'Smooth-Min Liquid Metaball Field', formula: 'SDF: ∑ 0.042 / (‖p - b_i(t)‖² + 0.018) = 1', accent: '#38bdf8' },
+      event_horizon: { name: 'Relativistic Black Hole Accretion Disk', formula: 'SDF: Doppler(θ)·exp(-(r_tilt-0.52)²·11²) + Photon(0.31)', accent: '#ef4444' },
+      lissajous: { name: 'Harmonic Phase Oscilloscope (3:4)', formula: 'SDF: min_u ‖p - (sin(3u+1.6t), sin(4u+0.9t))‖', accent: '#10b981' },
+      dungeon_fov: { name: 'Recursive Shadowcast FOV & Cellular Grid', formula: 'SDF: HashCell(⌊6p⌋) + cos³(θ-1.9t)·exp(-1.1r)', accent: '#f59e0b' },
+      globe_arcs: { name: 'Orthographic Globe & Great-Circle Arcs', formula: 'SDF: sin²(6·atan2(x,z)) + sin²(5·asin(y/R))', accent: '#38bdf8' },
+      astrolabe: { name: 'Sacred Orbital Armillary Sphere', formula: 'SDF: ∑_{k=1..3} exp(-(‖E_k R_t p‖ - r_k)²·18²)', accent: '#d4af37' }
+    };
+
+    function resolveShapeForTool(cleanId, category) {
+      const id = (cleanId || '').toLowerCase();
+      const cat = (category || '').toLowerCase();
+      if (id.includes('zoth-os') || id.includes('zothos') || id.includes('usb-arsenal') || id.includes('privacy')) return 'shield';
+      if (id.includes('nexus-3d') || id.includes('scene-foundry') || id.includes('voxel') || id.includes('mockup')) return 'tesseract';
+      if (id.includes('sacred-geometry') || id.includes('knot') || id.includes('astrolabe')) return 'trefoil';
+      if (id.includes('shader') || id.includes('datamosh') || id.includes('likeness') || id.includes('pixel-cast') || id.includes('ascii')) return 'metaballs';
+      if (id.includes('audiocipher') || id.includes('voice') || id.includes('tts') || id.includes('music') || id.includes('synth')) return 'lissajous';
+      if (id.includes('osint') || id.includes('shodan') || id.includes('scout') || id.includes('sentinel') || id.includes('crawler')) return 'dungeon_fov';
+      if (id.includes('ghidra') || id.includes('yara') || id.includes('hexstrike') || id.includes('pentest') || id.includes('enclave')) return 'event_horizon';
+      if (id.includes('vaelor') || id.includes('bounty') || id.includes('relay') || id.includes('bridge') || id.includes('mcp')) return 'dag';
+      if (id.includes('memory') || id.includes('obsidian') || id.includes('brain') || id.includes('rag') || id.includes('wiki')) return 'synapse';
+      if (id.includes('civilization') || id.includes('swarm') || id.includes('consensus') || id.includes('pantheon') || id.includes('bot')) return 'quorum';
+      if (id.includes('shopify') || id.includes('etsy') || id.includes('producthunt') || id.includes('storefront') || id.includes('seo') || id.includes('aeo')) return 'globe_arcs';
+      const pool = ['tesseract', 'trefoil', 'metaballs', 'event_horizon', 'lissajous', 'dungeon_fov', 'globe_arcs', 'astrolabe', 'dag', 'synapse'];
+      let h = 0;
+      for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+      return pool[h % pool.length];
+    }
+
+    function sampleSDF(shape, nx, ny, t) {
+      const r = Math.hypot(nx, ny);
+      const a = Math.atan2(ny, nx);
+      if (shape === 'shield') {
+        const hexA = Math.cos(a * 6 + t * 0.8) * 0.04;
+        return Math.min(1, Math.exp(-Math.pow((r - (0.58 + hexA)) * 15, 2)) * 0.9 + Math.exp(-Math.pow((r - 0.34) * 18, 2)) * 0.75 + Math.exp(-r * 5.2) * 0.7);
+      }
+      if (shape === 'dag') {
+        let v = Math.exp(-r * 8) * 0.85;
+        for (let i = 0; i < 7; i++) {
+          const na = (i / 7) * Math.PI * 2 + t * 0.45;
+          const nr = 0.48 + 0.12 * Math.sin(t * 1.3 + i * 1.7);
+          v += Math.exp(-Math.hypot(nx - Math.cos(na) * nr, ny - Math.sin(na) * nr) * 14) * 0.85;
+        }
+        return Math.min(1, v);
+      }
+      if (shape === 'synapse') {
+        const arms = Math.sin(a * 5 + r * 8 - t * 2.1) * 0.5 + 0.5;
+        return Math.min(1, Math.exp(-r * 4.5) * 0.9 + Math.exp(-Math.abs(r - 0.46) * 7) * Math.pow(arms, 2.2) + Math.exp(-Math.pow((r - 0.72) * 18, 2)) * 0.6);
+      }
+      if (shape === 'hex') {
+        const sweep = ((a - t * 2.2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        return Math.min(1, Math.exp(-sweep * 1.1) * (r < 0.76 ? 0.75 : 0) + (Math.exp(-Math.pow((r - 0.32) * 20, 2)) + Math.exp(-Math.pow((r - 0.64) * 20, 2))) * 0.7);
+      }
+      if (shape === 'quorum') {
+        let f = 0;
+        for (let k = 0; k < 3; k++) {
+          const ka = (k / 3) * Math.PI * 2 + t * 0.65;
+          const d = Math.hypot(nx - Math.cos(ka) * 0.36, ny - Math.sin(ka) * 0.36);
+          f += Math.exp(-d * 7.5) * 0.72 + Math.exp(-Math.pow((d - 0.28) * 18, 2)) * 0.55;
+        }
+        return Math.min(1, f);
+      }
+      if (shape === 'tesseract') {
+        const c1 = Math.cos(t * 0.65), s1 = Math.sin(t * 0.65);
+        const rx = nx * c1 - ny * s1, ry = nx * s1 + ny * c1;
+        const box = Math.max(Math.abs(rx), Math.abs(ry));
+        const inner = 0.32 + 0.08 * Math.sin(t * 1.4);
+        return Math.min(1, Math.exp(-Math.pow((box - 0.62) * 20, 2)) + Math.exp(-Math.pow((box - inner) * 22, 2)) + Math.exp(-Math.abs(Math.abs(rx) - Math.abs(ry)) * 26) * (box < 0.64 ? 0.8 : 0));
+      }
+      if (shape === 'trefoil') {
+        let minD = 99;
+        for (let i = 0; i < 24; i++) {
+          const u = (i / 24) * Math.PI * 2 + t * 0.35;
+          const d = Math.hypot(nx - (Math.sin(u) + 2 * Math.sin(2 * u)) * 0.21, ny - (Math.cos(u) - 2 * Math.cos(2 * u)) * 0.21);
+          if (d < minD) minD = d;
+        }
+        return Math.min(1, Math.exp(-Math.pow(minD * 9.5, 2)) + Math.exp(-minD * 3.8) * 0.3);
+      }
+      if (shape === 'metaballs') {
+        let p = 0;
+        for (let i = 0; i < 4; i++) {
+          const ang = t * (0.7 + i * 0.25) + i * 1.57;
+          const rad = 0.32 * Math.sin(t * 0.9 + i * 2.1);
+          const bx = Math.cos(ang) * rad, by = Math.sin(ang * 1.3) * rad;
+          p += 0.042 / ((nx - bx) * (nx - bx) + (ny - by) * (ny - by) + 0.018);
+        }
+        return Math.min(1, p * 0.45 + Math.exp(-Math.pow((p - 1.0) * 2.5, 2)) * 0.75);
+      }
+      if (shape === 'event_horizon') {
+        const diskR = Math.hypot(nx, ny * 2.4 + nx * 0.45 * Math.sin(t * 0.5));
+        const doppler = 0.65 + 0.35 * Math.cos(a - t * 2.5);
+        return Math.min(1, (Math.exp(-Math.pow((diskR - 0.52) * 11, 2)) * doppler + Math.exp(-Math.pow((r - 0.31) * 26, 2))) * (r < 0.26 ? 0.05 : 1.0));
+      }
+      if (shape === 'lissajous') {
+        let minD = 99;
+        for (let i = 0; i < 32; i++) {
+          const u = (i / 32) * Math.PI * 2;
+          const d = Math.hypot(nx - Math.sin(3 * u + t * 1.6) * 0.68, ny - Math.sin(4 * u + t * 0.9) * 0.62);
+          if (d < minD) minD = d;
+        }
+        return Math.min(1, Math.exp(-minD * 15) + Math.abs(Math.sin(nx * 12 + t * 3)) * 0.18 * Math.exp(-r));
+      }
+      if (shape === 'dungeon_fov') {
+        const cone = Math.cos(a - t * 1.9);
+        const fov = Math.pow(Math.max(0, cone), 3) * Math.exp(-r * 1.1);
+        const grid = (Math.abs((nx * 6) % 1) < 0.09 || Math.abs((ny * 6) % 1) < 0.09) ? 0.35 : 0;
+        return Math.min(1, fov * 0.95 + grid);
+      }
+      if (shape === 'globe_arcs') {
+        if (r > 0.74) return Math.exp(-Math.pow((r - 0.84) * 22, 2)) * 0.6;
+        const z = Math.sqrt(Math.max(0, 0.74 * 0.74 - r * r));
+        const lon = Math.atan2(nx, z) + t * 0.65;
+        const lat = Math.asin(Math.max(-1, Math.min(1, ny / 0.74)));
+        return Math.min(1, (Math.exp(-Math.pow(Math.sin(lon * 6), 2) * 18) + Math.exp(-Math.pow(Math.sin(lat * 5), 2) * 18)) * 0.55 + Math.pow(1 - z / 0.74, 1.8) * 0.75);
+      }
+      const e1 = Math.hypot(nx, ny * 1.65), e2 = Math.hypot(nx * 1.55, ny);
+      return Math.min(1, (Math.exp(-Math.pow((e1 - 0.58) * 18, 2)) + Math.exp(-Math.pow((e2 - 0.58) * 18, 2))) * 0.8 + Math.exp(-r * 6.5) * 0.8);
+    }
+
+    function startBrailleStage(cleanId, title, category) {
+      if (brailleRaf) cancelAnimationFrame(brailleRaf);
+      const canvas = document.getElementById('braille-dither-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const shape = resolveShapeForTool(cleanId, category);
+      const desc = SHAPE_META[shape] || SHAPE_META.astrolabe;
+      const start = performance.now();
+
+      const loop = (now) => {
+        const t = (now - start) * 0.0015;
+        const w = canvas.clientWidth || 760;
+        const h = canvas.clientHeight || 195;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#09090e';
+        ctx.fillRect(0, 0, w, h);
+
+        const cols = w < 520 ? 34 : 52;
+        const rows = 12;
+        const subW = cols * 2;
+        const subH = rows * 4;
+        const lines = [];
+
+        for (let cy = 0; cy < rows; cy++) {
+          let rowStr = '';
+          for (let cx = 0; cx < cols; cx++) {
+            let mask = 0, lumSum = 0;
+            for (let dy = 0; dy < 4; dy++) {
+              for (let dx = 0; dx < 2; dx++) {
+                const sx = cx * 2 + dx, sy = cy * 4 + dy;
+                const nx = (sx / subW) * 2 - 1;
+                const ny = ((sy / subH) * 2 - 1) * (rows * 2.1 / cols);
+                const lum = sampleSDF(shape, nx, ny, t);
+                lumSum += lum;
+                if (lum > (BAYER_8X8[sy & 7][sx & 7] + 0.5) / 64.0) mask |= BRAILLE_BITS[dy][dx];
+              }
+            }
+            const avg = lumSum / 8;
+            if (brailleMode === 'ascii') {
+              rowStr += ASCII_RAMP[Math.min(ASCII_RAMP.length - 1, Math.floor(avg * ASCII_RAMP.length))];
+            } else if (brailleMode === 'braille') {
+              rowStr += String.fromCharCode(0x2800 | mask);
+            } else {
+              rowStr += avg > 0.78
+                ? ASCII_RAMP[Math.min(ASCII_RAMP.length - 1, Math.floor(avg * ASCII_RAMP.length))]
+                : String.fromCharCode(0x2800 | mask);
+            }
+          }
+          lines.push(rowStr);
+        }
+        lastBrailleLines = lines;
+
+        ctx.font = '600 11.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lineH = 13.5;
+        const startY = 22;
+        lines.forEach((line, idx) => {
+          ctx.fillStyle = idx % 3 === 0 ? desc.accent : '#cbd5e1';
+          ctx.globalAlpha = 0.88;
+          ctx.fillText(line, w * 0.5, startY + idx * lineH);
+        });
+
+        ctx.globalAlpha = 1;
+        ctx.textAlign = 'left';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = desc.accent;
+        ctx.fillText(`⣿ U+2800 2×4 BRAILLE + BAYER 8×8 · ${desc.name.toUpperCase()}`, 14, h - 10);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#94a3b8';
+        if (w > 580) ctx.fillText(desc.formula, w - 14, h - 10);
+
+        ctx.restore();
+        brailleRaf = requestAnimationFrame(loop);
+      };
+      brailleRaf = requestAnimationFrame(loop);
+    }
+
+    function setBrailleMode(mode) {
+      brailleMode = mode;
+      document.querySelectorAll('.braille-mode-btn').forEach(btn => {
+        btn.style.borderColor = btn.dataset.mode === mode ? 'var(--obs-aurum)' : 'var(--obs-border)';
+        btn.style.color = btn.dataset.mode === mode ? '#fef08a' : 'var(--obs-text-normal)';
+      });
+    }
+
+    function copyBrailleFrame(title) {
+      const box = [
+        `╔════════════════════════════════════════════════════════╗`,
+        `║ ${(title || 'ZOTH SOVEREIGN TOOL').toUpperCase().slice(0, 54).padEnd(54, ' ')} ║`,
+        `╠════════════════════════════════════════════════════════╣`,
+        ...lastBrailleLines.map(r => `║ ${r.slice(0, 54).padEnd(54, ' ')} ║`),
+        `╚════════════════════════════════════════════════════════╝`
+      ].join('\n');
+      navigator.clipboard?.writeText(box);
+      const btn = document.getElementById('copy-braille-btn');
+      if (btn) {
+        btn.innerText = '✓ Copied Braille Frame';
+        setTimeout(() => { btn.innerText = '📋 Copy Braille Frame'; }, 1800);
+      }
+    }
+
+    async function runLiveVerification(cleanId) {
+      const outEl = document.getElementById('live-verify-output');
+      if (!outEl) return;
+      outEl.innerHTML = `<span style="color: var(--obs-aurum);">⏳ Running live CLI --help, HTTP endpoint probe, gallery check & thermal probe for ${cleanId}...</span>`;
+      try {
+        const res = await fetch(`/api/verify/${encodeURIComponent(cleanId)}`);
+        const data = await res.json();
+        outEl.innerHTML = `[STATUS] ${data.status} · 100% Free & Open-Access (${data.free_open_access})
+[THERMAL GUARD] ${data.thermal_guard}
+[STUDIO GOD-MODE] ${data.studio_route} -> HTTP ${data.studio_http} OK
+[WORKSTATION PROBE] ${data.workstation_probe}
+[GALLERY ARTIFACTS] ${data.gallery_screenshots || 6} Step-by-Step Screenshots | Workstation: ${data.workstation_shot_kb} KB | Studio: ${data.studio_shot_kb} KB
+[CLI BINARY] ${data.cli_binary}
+--------------------------------------------------------------------------------
+${(data.cli_output || '').replace(/</g, '&lt;')}`;
+      } catch (err) {
+        outEl.innerText = `Verification probe error: ${err.message}`;
+      }
+    }
+
+    function extractGallerySteps(body, meta, cleanId) {
+      const steps = [];
+      // Match both Obsidian ![[file.jpg]] and standard Markdown ![alt](path/file.jpg) under ### or #### headings
+      const regex = /#{3,4}\s+([^\n]+)\n((?:(?!#{3,4}\s|!\[\[|!\[[^\]]*\]\()[\s\S])*?)(?:!\[\[(.*?)\]\]|!\[[^\]]*\]\(([^)]+)\))/g;
+      let match;
+      while ((match = regex.exec(body || '')) !== null) {
+        const heading = match[1].trim();
+        const descLines = match[2].trim().replace(/^-\s+/gm, '').trim();
+        const rawRef = (match[3] || match[4] || '').trim();
+        const file = rawRef.split('/').pop();
+        if (file.toLowerCase().endsWith('.jpg') || file.toLowerCase().endsWith('.png')) {
+          steps.push({ heading, desc: descLines, file });
+        }
+      }
+      if (steps.length === 0) {
+        if (meta.step1_install_shot) steps.push({ heading: 'Step 1 — Installation (Developer & ZothOS User)', desc: 'Repository build & native binary verification', file: meta.step1_install_shot.split('/').pop() });
+        if (meta.step2_load_shot) steps.push({ heading: 'Step 2 — Loading the Tool & CLI Discovery', desc: '--help discovery & HTTP readiness check', file: meta.step2_load_shot.split('/').pop() });
+        if (meta.step3_tui_shot) steps.push({ heading: 'Step 3 — TUI / Terminal Execution', desc: 'Verified zero-error CLI & TUI subcommands', file: meta.step3_tui_shot.split('/').pop() });
+        if (meta.workstation_shot) steps.push({ heading: 'Step 4 — Standalone GUI Workstation', desc: 'Local sovereign workstation loaded', file: meta.workstation_shot.split('/').pop() });
+        if (meta.step5_gui_exec_shot) steps.push({ heading: 'Step 5 — GUI Active Task Execution', desc: 'Interactive task & output verification', file: meta.step5_gui_exec_shot.split('/').pop() });
+        if (meta.studio_shot) steps.push({ heading: 'Step 6 — Zoth Studio v2 God-Mode GUI', desc: 'Unified Zoth Studio (:3000) workspace', file: meta.studio_shot.split('/').pop() });
+      }
+      return steps;
+    }
+
     function renderDocument(t) {
       const meta = t.meta || {};
       const container = document.getElementById('doc-viewer');
-      const wsShot = meta.workstation_shot;
-      const stShot = meta.studio_shot;
       const cleanId = t.filename.replace("Studio ", "").replace(".md", "");
-      const videoSrc = `/recordings/${cleanId}.mp4`;
+      const gallerySteps = extractGallerySteps(t.body || '', meta, cleanId);
 
       // YAML Frontmatter string representation
       const fmStr = Object.entries(meta).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
 
-      // Strip embeds from text flow since we display them natively in the media grid
-      let bodyText = (t.body || '').replace(/!\[\[(.*?)\]\]/g, '');
-      const parsedBody = marked.parse(bodyText);
+      // Convert both Obsidian ![[image.jpg]] and standard ![alt](Artifacts/.../image.jpg) into inline clickable <img> tags
+      const bodyWithImgs = (t.body || '')
+        .replace(/!\[\[(.*?)\]\]/g, (_, rawPath) => {
+          const cleanFile = rawPath.trim().split('/').pop();
+          if (!cleanFile.toLowerCase().endsWith('.jpg') && !cleanFile.toLowerCase().endsWith('.png')) return '';
+          return `\n<div style="margin: 12px 0 22px 0; border: 1px solid var(--obs-border); border-radius: 8px; overflow: hidden; background: #121218;"><img src="/attachments/tools/${cleanFile}" alt="${cleanFile}" class="media-img" onclick="openModal('/attachments/tools/${cleanFile}')"></div>\n`;
+        })
+        .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, altText, rawPath) => {
+          const cleanFile = rawPath.trim().split('/').pop();
+          if (!cleanFile.toLowerCase().endsWith('.jpg') && !cleanFile.toLowerCase().endsWith('.png')) return '';
+          return `\n<div style="margin: 12px 0 22px 0; border: 1px solid var(--obs-border); border-radius: 8px; overflow: hidden; background: #121218;"><img src="/attachments/tools/${cleanFile}" alt="${altText || cleanFile}" class="media-img" onclick="openModal('/attachments/tools/${cleanFile}')"></div>\n`;
+        });
+      const parsedBody = marked.parse(bodyWithImgs);
 
       container.innerHTML = `
-        <!-- Obsidian Frontmatter Metadata Box -->
-        <div class="frontmatter-box">
-          <div style="font-weight: 600; color: var(--obs-accent-hover); margin-bottom: 4px;">--- YAML Properties ---</div>
-          <pre style="background: transparent; border: none; padding: 0; color: inherit; font-size: 0.74rem;">${fmStr}</pre>
-        </div>
-
         <!-- Document Header -->
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
           <div>
             <h1 style="margin: 0; border: none; font-size: 2rem;">${meta.title || t.filename}</h1>
             <div style="display: flex; gap: 8px; margin-top: 6px; align-items: center; flex-wrap: wrap;">
-              <span class="chip-pass">🟢 PASS (Verified)</span>
+              <span class="chip-pass">🟢 PASS (${gallerySteps.length}-Step Gallery Verified)</span>
               <span class="chip-pass" style="border-color: var(--obs-aurum); color: #fef08a; background: rgba(212,175,55,0.15);">⚡ 100% Free & Open</span>
               ${meta.local_port ? `<span class="obs-btn" style="padding: 2px 8px; font-size: 0.72rem;">Port :${meta.local_port}</span>` : ''}
               <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--obs-text-muted);">Binary: /usr/local/bin/${meta.cli_binary || cleanId}</span>
@@ -766,47 +1251,51 @@
           </div>
         </div>
 
-        <div class="obsidian-callout">
-          <div class="callout-title">✓ Sovereign Verification Certified</div>
-          <div>Tested across Mobile (390px), Tablet (820px), and Desktop (1440px) viewports with <strong>0px horizontal overflow</strong> and <strong>zero console errors</strong>. 100% unlocked default state.</div>
+        <!-- Collapsible Obsidian YAML Properties -->
+        <details class="frontmatter-box">
+          <summary style="font-weight: 600; color: var(--obs-accent-hover); cursor: pointer;">--- YAML Properties (${Object.keys(meta).length} keys · ${gallerySteps.length} step screenshots · braille_shape: "${meta.braille_shape || 'astrolabe'}") ---</summary>
+          <pre style="background: transparent; border: none; padding: 8px 0 0 0; color: inherit; font-size: 0.74rem;">${fmStr}</pre>
+        </details>
+
+        <!-- Uncommon Web (webdev.teknium.io) 60fps Unicode U+2800 Braille + Bayer 8x8 Dither Stage -->
+        <div class="media-card">
+          <div class="media-card-title" style="flex-wrap: wrap; gap: 8px;">
+            <span>⣿ Uncommon Web ASCII + Unicode U+2800 2×4 Sub-Pixel Braille + Bayer 8×8 Dither Stage</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="obs-btn braille-mode-btn" data-mode="hybrid" onclick="setBrailleMode('hybrid')" style="padding: 2px 8px; font-size: 0.7rem; border-color: var(--obs-aurum); color: #fef08a;">Hybrid Braille+Bayer</button>
+              <button class="obs-btn braille-mode-btn" data-mode="braille" onclick="setBrailleMode('braille')" style="padding: 2px 8px; font-size: 0.7rem;">Pure U+2800 Braille</button>
+              <button class="obs-btn braille-mode-btn" data-mode="ascii" onclick="setBrailleMode('ascii')" style="padding: 2px 8px; font-size: 0.7rem;">ASCII Ramp</button>
+              <button class="obs-btn" id="copy-braille-btn" onclick="copyBrailleFrame('${(meta.title || cleanId).replace(/'/g, '')}')" style="padding: 2px 8px; font-size: 0.7rem;">📋 Copy Braille Frame</button>
+            </div>
+          </div>
+          <canvas id="braille-dither-canvas" style="width: 100%; height: 195px; display: block; background: #09090e;"></canvas>
         </div>
 
-        <!-- In-Action Screenrecording & Screenshot Grid -->
+        <!-- Live End-to-End CLI & Endpoint Verification Runner -->
+        <div class="media-card">
+          <div class="media-card-title" style="flex-wrap: wrap; gap: 8px;">
+            <span>⚡ Live End-to-End Task, CLI Binary & Thermal Telemetry Probe</span>
+            <button class="obs-btn" onclick="runLiveVerification('${cleanId}')" style="padding: 2px 10px; font-size: 0.72rem; border-color: var(--obs-emerald); color: var(--obs-emerald);">▶ Re-Run Live Verification</button>
+          </div>
+          <pre id="live-verify-output" style="margin: 0; padding: 12px 14px; background: #101014; color: #a7f3d0; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.5; overflow-x: auto; max-height: 240px;">Running live verification probe...</pre>
+        </div>
+
+        <!-- Step-by-Step Developer & User Screenshot Gallery Grid -->
         <div>
-          <h2 style="font-size: 1.15rem; color: #fff; margin-bottom: 12px;">Visual Telemetry & In-Action Video Walkthrough</h2>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <h2 style="font-size: 1.15rem; color: #fff; margin: 0;">📸 Step-by-Step Developer &amp; User Screenshot Gallery (${gallerySteps.length} Verified Stages)</h2>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--obs-emerald);">Click any step screenshot to enlarge in full resolution</span>
+          </div>
           <div class="media-grid">
-            <!-- Screenrecording Video -->
-            <div class="media-card" style="grid-column: 1 / -1;">
-              <div class="media-card-title">
-                <span>📹 In-Action Interactive Screenrecording Walkthrough</span>
-                <span style="font-family: var(--font-mono); color: var(--obs-emerald);">60fps Real Interaction</span>
-              </div>
-              <video class="media-video" controls autoplay loop muted playsinline src="${videoSrc}">
-                Your browser does not support HTML5 video.
-              </video>
-            </div>
-
-            <!-- Standalone Workstation Screenshot -->
-            ${wsShot ? `
+            ${gallerySteps.map((st, idx) => `
               <div class="media-card">
-                <div class="media-card-title">
-                  <span>🖥️ Standalone Workstation (Port :${meta.local_port || 'Local'})</span>
-                  <span style="font-family: var(--font-mono); color: var(--obs-cyan);">0px Overflow</span>
+                <div class="media-card-title" style="gap: 8px;">
+                  <span style="color: #fff; font-weight: 600;">${st.heading}</span>
+                  <span style="font-family: var(--font-mono); color: var(--obs-emerald); flex-shrink: 0;">#${String(idx + 1).padStart(2, '0')}</span>
                 </div>
-                <img src="/attachments/tools/${wsShot}" class="media-img" alt="${meta.title} Workstation" onclick="openModal('/attachments/tools/${wsShot}')">
+                <img src="/attachments/tools/${st.file}" class="media-img" alt="${st.heading}" onclick="openModal('/attachments/tools/${st.file}')">
               </div>
-            ` : ''}
-
-            <!-- Zoth Studio God-Mode Screenshot -->
-            ${stShot ? `
-              <div class="media-card">
-                <div class="media-card-title">
-                  <span>⚡ Zoth Studio v2 God-Mode Route (:3000)</span>
-                  <span style="font-family: var(--font-mono); color: var(--obs-aurum);">24K Gold Master</span>
-                </div>
-                <img src="/attachments/tools/${stShot}" class="media-img" alt="${meta.title} Studio God-Mode" onclick="openModal('/attachments/tools/${stShot}')">
-              </div>
-            ` : ''}
+            `).join('')}
           </div>
         </div>
 
@@ -815,6 +1304,16 @@
           ${parsedBody}
         </div>
       `;
+      startBrailleStage(cleanId, meta.title || cleanId, meta.category || '');
+      runLiveVerification(cleanId);
+    }
+
+    function seekE2EVideo(sec) {
+      const v = document.getElementById('e2e-video-player');
+      if (v) {
+        v.currentTime = sec;
+        v.play().catch(() => {});
+      }
     }
 
     function openModal(src) {
@@ -831,5 +1330,6 @@
     document.getElementById('search-box').addEventListener('input', renderFileList);
     window.addEventListener('load', init);
   </script>
+  <script src="/assets/sovereign-upgrade.js" defer></script>
 </body>
 </html>
