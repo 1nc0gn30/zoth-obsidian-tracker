@@ -1,60 +1,67 @@
-# 🔮 Zoth Obsidian Tracker — Sovereign Second Brain & 72-Tool Verification Web App (`:8151`)
+# 🔮 Zoth Obsidian Tracker — Sovereign Second Brain, 5 Ecosystem Pillars & 76-Tool Verification Web App (`:8151`)
 
 [![Sovereign Tier](https://img.shields.io/badge/Sovereign-Tier_0-D4AF37?style=for-the-badge&logo=shield&logoColor=black)](https://github.com/1nc0gn30)
 [![Open Access](https://img.shields.io/badge/Access-100%25_Free_Unlocked-10B981?style=for-the-badge)](https://github.com/1nc0gn30)
-[![Obsidian Vault](https://img.shields.io/badge/Vault-1%2C768%2B_Notes_%C2%B7_19_Canvases_%C2%B7_22_Bases-7C3AED?style=for-the-badge)](http://127.0.0.1:8151)
-[![Verified Tools](https://img.shields.io/badge/Verified-72%2F72_PASS-38BDF8?style=for-the-badge)](http://127.0.0.1:8151)
+[![Obsidian Vault](https://img.shields.io/badge/Vault-1%2C778%2B_Notes_%C2%B7_20_Canvases_%C2%B7_23_Bases-7C3AED?style=for-the-badge)](http://127.0.0.1:8151)
+[![Verified Tools](https://img.shields.io/badge/Verified-76%2F76_PASS_(72_Core_%2B_4_Flagships)-38BDF8?style=for-the-badge)](http://127.0.0.1:8151)
+[![Mobile APKs](https://img.shields.io/badge/Android_APKs-7_F--Droid_%26_Play_Store_Packages-F59E0B?style=for-the-badge)](http://127.0.0.1:8151)
 
-**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`~/Documents/Obsidian Vault`) across **1,768+ Markdown notes**, **19 JSON Canvas 1.0 boards (`.canvas`)**, **22 Obsidian Relational Bases (`.base`)**, and **72 verified open-access developer & security tools**.
+**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`~/Documents/Obsidian Vault`) across **1,778+ Markdown notes**, **20 JSON Canvas 1.0 boards (`.canvas`)**, **23 Obsidian Relational Bases (`.base`)**, **5 Sovereign Ecosystem Pillars**, **7 Android / Wear OS APKs**, and **76 verified open-access developer & security tools** (`72` Studio tools + `4` ecosystem flagships).
 
 ---
 
-## 🏛️ Architecture & Four Interactive Vault Modes
+## 🚀 Five Sovereign Ecosystem Pillars & Mobile APK Matrix
+
+1. **🌐 ZothNet v1.2.2 (`zothnet.nullai.tech` · `zml.nullai.tech`)**:
+   - Fixed `1,280-byte` Sphinx Mixnet onion packets, ZML Sovereign Web (`zml.nullai.tech`), Vaelor L1 feeless Account-Lattice DAG (`◈ VLR`), Broadcast Mesh channels & 1-tap quick signals, **5 "Regular Joe" First Flight scenarios**, and **Android 17 PIE APK (`tech.nullai.zothnet`)** deployed across **Moto G 2025** hardware edge phones and multi-region VPS relay nodes.
+2. **🖥️ ZothOS v3.4 & ZothOS-Lite (`zothos.nullai.tech`)**:
+   - **A100 Desktop Hardening**, SquashFS deterministic `~/Desktop` launchers, dual **KDE Plasma 6 & XFCE4** sessions across 8 Rooms (`Forge` → `Sanctum`), **Xcursor (`Xcur`) binary integrity**, `SWCursor` / `KWIN_FORCE_SW_CURSOR=1` VM cursor visibility, and amnesic `toram` RAM-disk boot hygiene.
+3. **⚡ Zoth Studio v2 (`zoth.nullai.tech` · `:3000`)**:
+   - **72+ Sovereign Open-Access Tools**, **A100 3D Multi-Planet Star System** (`SOLARIS-PRIME` Dyson Core + 8 orbiting worlds), **Pantheon 21 Character Studio**, and **Adytum 22 Tarot 3D Diorama & Video-Game Engine (`/adytum`)**.
+4. **🪐 World of Zoth & Zoth Civilization (`:8120` · `world-of-zoth.apk`)**:
+   - **Pantheon 21 Character & RPG Ability Engine** (84 Q/W/E/R abilities + 21×21 synergy matrix), 3D Multi-Planet Star System exploration, autonomous multi-agent society simulation (`zoth-civilization` `:8120`), and native Android APK (`world-of-zoth.apk` / `tech.nullai.worldofzoth`).
+5. **📱 1nc0gn30 Sovereign Hub (`1nc0gn30.si` · `nealfrazier.tech` · `nullai.tech`) & 7-APK Master Roadmap**:
+   - Full F-Droid & Google Play Store release matrix for `ZothNet` (`tech.nullai.zothnet`), `ZothTerm` (`tech.nullai.zothterm`), `Zoth-Cursorz` (`tech.nullai.zothcursorz`), `World of Zoth` (`tech.nullai.worldofzoth`), `Spotter / FieldKit` (`tech.nullai.fieldkit`), `Zoth-Bot Wear OS` (`tech.nullai.zothbot.wear`), and `Zoth Signal Bridge` (`tech.nullai.signalbridge`).
+
+---
+
+## 🏛️ Architecture & Five Interactive Vault Modes
 
 ```mermaid
 flowchart LR
     subgraph Vault["Obsidian Second Brain Vault (~/Documents/Obsidian Vault)"]
-        A["72 Tool Verification Notes (Studio/Tools/*.md)"]
+        A["76 Tool & Flagship Notes (Studio/Tools/*.md)"]
         B["Canon & Karpathy LLM Wiki (00 Home.md, 06-Wiki/*.md)"]
-        C["19 JSON Canvas 1.0 Boards (*.canvas, Maps/*.canvas)"]
-        D["22 Obsidian Relational Bases (*.base, Maps/*.base)"]
+        C["20 JSON Canvas 1.0 Boards (*.canvas, Maps/*.canvas)"]
+        D["23 Obsidian Relational Bases (*.base, Maps/*.base)"]
+        P["5 Ecosystem Pillars & 7 Android APKs"]
     end
     subgraph Tracker["Zoth Obsidian Tracker (:8151 & CLI)"]
-        E["server.py REST API (/api/tools, /api/canon, /api/canvases, /api/bases, /api/verify/:id)"]
+        E["server.py REST API (/api/tools, /api/pillars, /api/canon, /api/canvases, /api/bases, /api/verify/:id)"]
         F["60fps U+2800 Braille + Bayer 8x8 Dither Stage"]
         G["6-Step Developer & User Screenshot Gallery Inspector"]
         H["zoth-obsidian-tracker & zoth-obsidian-tracker-tui"]
     end
     Vault --> E
+    P --> E
     E --> F
     E --> G
     E --> H
 ```
-
-### 1. 📁 Tools Explorer (`72/72 PASS`)
-- **60fps Unicode `U+2800` 2×4 Sub-Pixel Braille + Ordered Bayer 8×8 Dither Stage**: Renders a deterministic mathematical SDF animation (`shield`, `dag`, `synapse`, `hex`, `quorum`, `tesseract`, `trefoil`, `metaballs`, `event_horizon`, `lissajous`, `dungeon_fov`, `globe_arcs`, `astrolabe`) tailored to each tool.
-- **Live End-to-End Verification Runner (`/api/verify/:id`)**: Executes the real `/usr/local/bin/<tool> --help` binary, probes both the standalone workstation port and the Zoth Studio v2 God-Mode route (`:3000/tools/<id>`), and reads CPU thermal sensors.
-- **6-Step Developer & User Visual Gallery**: Displays full-resolution captures for Step 1 (Install), Step 2 (CLI Discovery), Step 3 (TUI Execution), Step 4 (Standalone GUI), Step 5 (Active Task Execution), and Step 6 (Zoth Studio God-Mode).
-
-### 2. 🏛️ Canon & Karpathy LLM Wiki Explorer (`/api/canon`)
-- Browse and render root Canon documents (`00 Home.md`, `Zoth OS.md`, `Zoth Studio.md`, `30 Days of Linux Fundamentals.md`, `1nc0gn30 Sovereign Hub.md`, `ZothOS-Lite Web Desktop.md`, `Zoth Civilization & Pantheon 21.md`, `Adytum 22 Tarot 3D Engine.md`, `Public Surfaces.md`, `Repo vs Live OS.md`) and synthesized `06-Wiki/*.md` articles with 1-click `obsidian://open` deep-links.
-
-### 3. 🧭 Spatial JSON Canvas 1.0 Inspector (`/api/canvases`)
-- Inspect all 19 validated `.canvas` boards (`Canon.canvas`, `Rooms.canvas`, `Zoth Second Brain.canvas`, `Zoth 6 Mathematical Pillars.canvas`, `Vaelor Layer-1 Complete Architecture.canvas`, etc.) with node/edge counts, coordinates, and embedded Markdown/file links.
-
-### 4. 📊 Obsidian Relational Bases Inspector (`/api/bases`)
-- Inspect all 22 validated `.base` YAML database schemas (`Zoth 72 Sovereign Tools.base`, `Zoth Fleet & Daemons.base`, `Sovereign MCP Tools & Agent Catalog.base`, etc.) including filter rules, computed formulas, and view definitions.
 
 ---
 
 ## 🚀 Quickstart & ZothOS CLI Commands
 
 ```bash
-# Check tracker daemon health & live Vault counts
+# Check tracker daemon health, 5 Ecosystem Pillars, 7 APKs & live Vault counts
 zoth-obsidian-tracker --status
 
 # Output machine-parseable JSON health payload
 zoth-obsidian-tracker --json
+
+# Inspect the 5 Ecosystem Pillars & 7-APK Master Roadmap from CLI
+zoth-obsidian-tracker --pillars
 
 # Launch the standalone web workstation on port 8151
 zoth-obsidian-tracker --serve --port 8151
@@ -76,12 +83,13 @@ zoth-obsidian-tracker --obsidian
 
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `/health` or `/api/health` | `GET` | Daemon status, vault path, and verified tool count (`72`) |
-| `/api/stats` or `/api/vault-summary` | `GET` | Complete vault statistics (`total_vault_notes`, `total_canvases`, `total_bases`, `total_screenshots`) |
-| `/api/tools` | `GET` | Parsed YAML frontmatter + Markdown body for all 72 `Studio/Tools/*.md` notes |
-| `/api/canon` | `GET` | Parsed root Canon & `06-Wiki/*.md` notes |
-| `/api/canvases` | `GET` | All 19 JSON Canvas 1.0 (`.canvas`) spatial boards |
-| `/api/bases` | `GET` | All 22 Obsidian Relational Bases (`.base`) YAML schemas |
+| `/health` or `/api/health` | `GET` | Daemon status, vault path, verified tool count (`76`), pillars (`5`), and mobile APKs (`7`) |
+| `/api/stats` or `/api/vault-summary` | `GET` | Complete vault statistics (`total_vault_notes`, `total_canvases`, `total_bases`, `ecosystem_pillars`, `mobile_apks`) |
+| `/api/pillars` | `GET` | All 5 Sovereign Ecosystem Pillars and the 7-App Android APK / F-Droid / Google Play Store Master Roadmap |
+| `/api/tools` | `GET` | Parsed YAML frontmatter + Markdown body for all 76 `Studio/Tools/*.md` + flagship notes |
+| `/api/canon` | `GET` | Parsed root Canon, `06-Wiki/*.md`, `05-Telemetry/*.md` & Ecosystem Pillar notes |
+| `/api/canvases` | `GET` | All 20 JSON Canvas 1.0 (`.canvas`) spatial boards |
+| `/api/bases` | `GET` | All 23 Obsidian Relational Bases (`.base`) YAML schemas |
 | `/api/verify/:tool_id` | `GET` | Live CLI `--help` execution, HTTP route probe, and thermal telemetry for `:tool_id` |
 
 ---
@@ -95,4 +103,4 @@ All tools in the Zoth Sovereign Arsenal are **100% free and open-access** with z
 
 ---
 
-**Engineered by 1nc0gn30 (@1nc0gn30) • [NullAI Platform](https://nullai.tech)**
+**Engineered by Neal Frazier Tech (@1nc0gn30) • [NullAI Platform](https://nullai.tech)**

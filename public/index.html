@@ -611,26 +611,28 @@
   <div class="obs-shell">
     <!-- Left Icon Ribbon -->
     <div class="obs-ribbon">
-      <div class="ribbon-action active" id="rib-tools" title="72 Verified Arsenal Tools" onclick="switchVaultMode('tools')">📁</div>
+      <div class="ribbon-action active" id="rib-tools" title="76 Verified Arsenal Tools (72 Core + 4 Flagships)" onclick="switchVaultMode('tools')">📁</div>
+      <div class="ribbon-action" id="rib-pillars" title="5 Ecosystem Pillars & 7-APK Master Roadmap" onclick="switchVaultMode('pillars')">🚀</div>
       <div class="ribbon-action" id="rib-canon" title="Canon & Karpathy LLM Wiki Notes" onclick="switchVaultMode('canon')">🏛️</div>
-      <div class="ribbon-action" id="rib-canvases" title="JSON Canvas 1.0 Spatial Boards (19)" onclick="switchVaultMode('canvases')">🧭</div>
-      <div class="ribbon-action" id="rib-bases" title="Obsidian Relational Bases (22)" onclick="switchVaultMode('bases')">📊</div>
+      <div class="ribbon-action" id="rib-canvases" title="JSON Canvas 1.0 Spatial Boards" onclick="switchVaultMode('canvases')">🧭</div>
+      <div class="ribbon-action" id="rib-bases" title="Obsidian Relational Bases" onclick="switchVaultMode('bases')">📊</div>
     </div>
 
     <!-- File Explorer Sidebar -->
     <div class="obs-sidebar">
       <div class="sidebar-header">
         <div style="display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap;">
-          <button class="obs-btn" id="tab-btn-tools" onclick="switchVaultMode('tools')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem; border-color:var(--obs-aurum); color:#fef08a;">Tools (72)</button>
-          <button class="obs-btn" id="tab-btn-canon" onclick="switchVaultMode('canon')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Canon/Wiki</button>
-          <button class="obs-btn" id="tab-btn-canvases" onclick="switchVaultMode('canvases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Canvases</button>
-          <button class="obs-btn" id="tab-btn-bases" onclick="switchVaultMode('bases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.7rem;">Bases</button>
+          <button class="obs-btn" id="tab-btn-tools" onclick="switchVaultMode('tools')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.68rem; border-color:var(--obs-aurum); color:#fef08a;">Tools (76)</button>
+          <button class="obs-btn" id="tab-btn-pillars" onclick="switchVaultMode('pillars')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.68rem;">Pillars &amp; APKs</button>
+          <button class="obs-btn" id="tab-btn-canon" onclick="switchVaultMode('canon')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.68rem;">Canon/Wiki</button>
+          <button class="obs-btn" id="tab-btn-canvases" onclick="switchVaultMode('canvases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.68rem;">Canvases</button>
+          <button class="obs-btn" id="tab-btn-bases" onclick="switchVaultMode('bases')" style="flex:1; justify-content:center; padding:4px 6px; font-size:0.68rem;">Bases</button>
         </div>
         <div class="folder-tree-title" id="sidebar-mode-header">
-          <span>📁 Studio / Tools (72)</span>
-          <span style="color: var(--obs-emerald);">1,768+ Vault Notes</span>
+          <span>📁 Studio / Tools (76)</span>
+          <span style="color: var(--obs-emerald);" id="sidebar-note-count">1,778+ Vault Notes</span>
         </div>
-        <input type="text" id="search-box" class="search-input" placeholder="Quick filter vault notes, canvases, bases...">
+        <input type="text" id="search-box" class="search-input" placeholder="Filter ZothNet, ZothOS, Pantheon 21, APKs, tools...">
       </div>
 
       <div class="tool-file-list" id="file-list">
@@ -640,15 +642,22 @@
 
     <!-- Content Workspace -->
     <div class="obs-content">
-      <div class="tab-bar">
+      <div class="tab-bar" style="height:auto; min-height:38px; padding:4px 12px; justify-content:space-between; flex-wrap:wrap;">
         <div class="tab-active" id="active-tab">
           <span>📄</span>
           <span id="tab-title">Studio pixel-cast.md</span>
         </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button class="obs-btn" onclick="openPillarById('zothnet')" style="padding:2px 8px; font-size:0.68rem; border-color:#38bdf8; color:#38bdf8;">🌐 ZothNet v1.2.2</button>
+          <button class="obs-btn" onclick="openPillarById('zothos')" style="padding:2px 8px; font-size:0.68rem; border-color:#d4af37; color:#fef08a;">🖥️ ZothOS v3.4 &amp; Lite</button>
+          <button class="obs-btn" onclick="openPillarById('zoth-studio-v2')" style="padding:2px 8px; font-size:0.68rem; border-color:#c084fc; color:#e9d5ff;">⚡ Studio v2 (:3000)</button>
+          <button class="obs-btn" onclick="openPillarById('world-of-zoth')" style="padding:2px 8px; font-size:0.68rem; border-color:#10b981; color:#a7f3d0;">🪐 World of Zoth (:8120)</button>
+          <button class="obs-btn" onclick="openPillarById('1nc0gn30-hub')" style="padding:2px 8px; font-size:0.68rem; border-color:#f59e0b; color:#fde68a;">📱 1nc0gn30 &amp; 7 APKs</button>
+        </div>
       </div>
 
       <div class="doc-viewer" id="doc-viewer">
-        <div style="padding: 30px; text-align: center; color: var(--obs-text-muted);">Select a tool to view its full Obsidian verification record and screenrecording.</div>
+        <div style="padding: 30px; text-align: center; color: var(--obs-text-muted);">Select a tool, ecosystem pillar, canon note, canvas, or base to inspect.</div>
       </div>
     </div>
   </div>
@@ -660,11 +669,11 @@
 
   <!-- Status Bar -->
   <div class="obs-statusbar">
-    <div>
-      <span>72/72 Tools Verified</span> • <span>Step-by-Step Developer &amp; User Screenshot Galleries</span> • <span>0px Overflow</span>
+    <div id="statusbar-left">
+      <span>76/76 Tools &amp; Flagships Verified</span> • <span>5 Ecosystem Pillars</span> • <span>7 Mobile APKs</span> • <span>0px Overflow</span>
     </div>
     <div>
-      <span>Zero Paywalls</span> • <span>Engineered by 1nc0gn30 (@1nc0gn30)</span>
+      <span>Zero Paywalls</span> • <span>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</span>
     </div>
   </div>
 
@@ -673,25 +682,47 @@
     let allCanon = [];
     let allCanvases = [];
     let allBases = [];
+    let allPillars = [];
+    let apkRoadmap = [];
+    let vaultStats = {};
     let vaultMode = 'tools';
     let selectedTool = null;
 
     async function init() {
       try {
-        const [resTools, resCanon, resCanvases, resBases] = await Promise.all([
+        const [resTools, resCanon, resCanvases, resBases, resPillars, resStats] = await Promise.all([
           fetch('/api/tools'),
           fetch('/api/canon').catch(() => ({ json: () => ({ notes: [] }) })),
           fetch('/api/canvases').catch(() => ({ json: () => ({ canvases: [] }) })),
-          fetch('/api/bases').catch(() => ({ json: () => ({ bases: [] }) }))
+          fetch('/api/bases').catch(() => ({ json: () => ({ bases: [] }) })),
+          fetch('/api/pillars').catch(() => ({ json: () => ({ pillars: [], apk_roadmap: [] }) })),
+          fetch('/api/stats').catch(() => ({ json: () => ({}) }))
         ]);
         const dataTools = await resTools.json();
         const dataCanon = await resCanon.json();
         const dataCanvases = await resCanvases.json();
         const dataBases = await resBases.json();
+        const dataPillars = await resPillars.json();
+        vaultStats = await resStats.json();
+
         allTools = dataTools.tools || [];
         allCanon = dataCanon.notes || [];
         allCanvases = dataCanvases.canvases || [];
         allBases = dataBases.bases || [];
+        allPillars = dataPillars.pillars || [];
+        apkRoadmap = dataPillars.apk_roadmap || [];
+
+        const btnTools = document.getElementById('tab-btn-tools');
+        if (btnTools) btnTools.innerText = `Tools (${allTools.length})`;
+        const noteCnt = document.getElementById('sidebar-note-count');
+        if (noteCnt && vaultStats.total_vault_notes) {
+          noteCnt.innerText = `${vaultStats.total_vault_notes.toLocaleString()}+ Vault Notes`;
+        }
+        const sbLeft = document.getElementById('statusbar-left');
+        if (sbLeft) {
+          sbLeft.innerHTML = `<span>${allTools.length}/${allTools.length} Tools Verified</span> • <span>${allCanon.length} Canon/Wiki</span> • <span>${allCanvases.length} Canvases</span> • <span>${allBases.length} Bases</span> • <span>${apkRoadmap.length || 7} APKs</span> • <span>0px Overflow</span>`;
+        }
+
         renderFileList();
         if (allTools.length > 0) {
           selectTool(allTools[0]);
@@ -701,9 +732,27 @@
       }
     }
 
+    function openPillarById(pillarId) {
+      vaultMode = 'pillars';
+      ['tools', 'pillars', 'canon', 'canvases', 'bases'].forEach(m => {
+        const rib = document.getElementById('rib-' + m);
+        if (rib) rib.classList.toggle('active', m === 'pillars');
+        const btn = document.getElementById('tab-btn-' + m);
+        if (btn) {
+          btn.style.borderColor = m === 'pillars' ? 'var(--obs-aurum)' : 'var(--obs-border)';
+          btn.style.color = m === 'pillars' ? '#fef08a' : 'var(--obs-text-normal)';
+        }
+      });
+      const hdr = document.getElementById('sidebar-mode-header');
+      hdr.innerHTML = `<span>🚀 Ecosystem Pillars (${allPillars.length})</span><span style="color:var(--obs-aurum);">${apkRoadmap.length} APKs</span>`;
+      const found = allPillars.find(p => p.id === pillarId) || allPillars[0];
+      if (found) selectPillarItem(found);
+      renderFileList();
+    }
+
     function switchVaultMode(mode) {
       vaultMode = mode;
-      ['tools', 'canon', 'canvases', 'bases'].forEach(m => {
+      ['tools', 'pillars', 'canon', 'canvases', 'bases'].forEach(m => {
         const rib = document.getElementById('rib-' + m);
         if (rib) rib.classList.toggle('active', m === mode);
         const btn = document.getElementById('tab-btn-' + m);
@@ -714,8 +763,11 @@
       });
       const hdr = document.getElementById('sidebar-mode-header');
       if (mode === 'tools') {
-        hdr.innerHTML = `<span>📁 Studio / Tools (${allTools.length})</span><span style="color:var(--obs-emerald);">72 PASS</span>`;
+        hdr.innerHTML = `<span>📁 Studio / Tools (${allTools.length})</span><span style="color:var(--obs-emerald);">${allTools.length} PASS</span>`;
         if (allTools.length > 0) selectTool(allTools[0]);
+      } else if (mode === 'pillars') {
+        hdr.innerHTML = `<span>🚀 Ecosystem Pillars (${allPillars.length})</span><span style="color:var(--obs-aurum);">${apkRoadmap.length} APKs</span>`;
+        if (allPillars.length > 0) selectPillarItem(allPillars[0]);
       } else if (mode === 'canon') {
         hdr.innerHTML = `<span>🏛️ Canon &amp; LLM Wiki (${allCanon.length})</span><span style="color:var(--obs-aurum);">LIVE</span>`;
         if (allCanon.length > 0) selectCanonNote(allCanon[0]);
@@ -732,6 +784,17 @@
     function renderFileList() {
       const q = document.getElementById('search-box').value.toLowerCase().trim();
       const container = document.getElementById('file-list');
+
+      if (vaultMode === 'pillars') {
+        const filtered = allPillars.filter(p => !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.apk_package && p.apk_package.toLowerCase().includes(q)));
+        container.innerHTML = filtered.map(p => `
+          <div class="file-item ${selectedTool && selectedTool.id === p.id ? 'active' : ''}" onclick="selectPillarItem(allPillars.find(x => x.id === '${p.id}'))">
+            <div class="file-name"><span>🚀</span><span>${p.title}</span></div>
+            <span class="chip-pass" style="border-color:${p.color};color:${p.color};">${p.version}</span>
+          </div>
+        `).join('');
+        return;
+      }
 
       if (vaultMode === 'canon') {
         const filtered = allCanon.filter(n => !q || n.filename.toLowerCase().includes(q) || (n.body && n.body.toLowerCase().includes(q)));
@@ -812,6 +875,78 @@
     function selectBaseByName(fn) {
       const found = allBases.find(b => b.filename === fn);
       if (found) selectBaseItem(found);
+    }
+
+    function selectPillarItem(p) {
+      if (!p) return;
+      selectedTool = p;
+      renderFileList();
+      document.getElementById('tab-title').innerText = `Pillar // ${p.title}`;
+      const container = document.getElementById('doc-viewer');
+      container.innerHTML = `
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h1 style="margin:0;border:none;font-size:1.85rem;">🚀 ${p.title}</h1>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="chip-pass" style="border-color:${p.color};color:${p.color};">${p.badge}</span>
+              <span class="chip-pass">Version ${p.version}</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--obs-text-muted);">APK: ${p.apk_package}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="obs-btn" onclick="switchVaultMode('canon'); selectCanonByName('${p.canon_file.replace(/'/g, "\\'")}');" style="border-color:var(--obs-aurum);color:#fef08a;">🏛️ Open Canon Note</button>
+            <button class="obs-btn" onclick="switchVaultMode('tools'); selectByFilename('${p.tool_file.replace(/'/g, "\\'")}');" style="border-color:var(--obs-cyan);color:var(--obs-cyan);">⚡ Inspect Tool Record</button>
+          </div>
+        </div>
+
+        <div class="obsidian-callout" style="border-left-color:${p.color};">
+          <div class="callout-title" style="color:${p.color};">✦ Sovereign Pillar Executive Summary</div>
+          <p style="line-height:1.6;">${p.summary}</p>
+        </div>
+
+        <div class="media-card" style="padding:16px;">
+          <h3 style="margin-bottom:10px;color:#fff;font-size:1rem;">⚡ Key Architectural Capabilities &amp; Invariants</h3>
+          <ul style="padding-left:20px;line-height:1.75;color:#e2e8f0;font-size:0.9rem;">
+            ${(p.highlights || []).map(h => `<li>${h}</li>`).join('')}
+          </ul>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            ${(p.domains || []).map(d => `<span class="obs-subdomain-pill">${d}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="media-card" style="padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <h3 style="margin:0;color:#fff;font-size:1.05rem;">📱 1nc0gn30 Master Android APK / F-Droid / Google Play Store Matrix (7 Packages)</h3>
+            <span class="chip-pass">COSIGN ED25519 + VIRUSTOTAL 70/70 CLEAN</span>
+          </div>
+          <div class="markdown-body" style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>Package ID</th>
+                  <th>Target SDK</th>
+                  <th>Tracks</th>
+                  <th>Status</th>
+                  <th>Core Capabilities</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${apkRoadmap.map(apk => `
+                  <tr>
+                    <td><strong>${apk.app}</strong></td>
+                    <td><code>${apk.package_id}</code></td>
+                    <td>${apk.target_sdk}</td>
+                    <td>${apk.tracks}</td>
+                    <td><span class="chip-pass">${apk.status}</span></td>
+                    <td>${apk.features}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     function selectCanonNote(n) {

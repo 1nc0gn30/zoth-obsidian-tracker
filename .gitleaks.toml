@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic sample JWT test tokens in test gallery manifest"
+paths = [
+  '''gallery_6step_manifest\.json''',
+]
