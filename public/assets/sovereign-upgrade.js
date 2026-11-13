@@ -26,7 +26,7 @@
 
     const bar = document.createElement('div');
     bar.id = 'zoth-sovereign-a100-bar';
-    bar.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9990;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(8,9,15,0.94);border:1px solid ' + META.accent + '77;box-shadow:0 12px 34px rgba(0,0,0,0.75);backdrop-filter:blur(14px);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#F3F4F6;flex-wrap:wrap;max-width:calc(100vw - 28px);';
+    bar.style.cssText = 'position:fixed;bottom:10px;right:14px;z-index:9990;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(8,9,15,0.94);border:1px solid ' + META.accent + '77;box-shadow:0 12px 34px rgba(0,0,0,0.75);backdrop-filter:blur(14px);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#F3F4F6;flex-wrap:wrap;max-width:calc(100vw - 28px);';
     bar.innerHTML = `
       <span id="zoth-braille-ticker" style="color:${META.accent};font-weight:700;letter-spacing:1px;">⠋⠙⠹⠸⠼⠴⠦⠧</span>
       <span style="opacity:0.85;font-weight:700;">A100×HERMES</span>

@@ -1,12 +1,12 @@
-# 🔮 Zoth Obsidian Tracker — Sovereign Second Brain, 5 Ecosystem Pillars & 76-Tool Verification Web App (`:8151`)
+# 🔮 Zoth Obsidian Tracker — Sovereign Second Brain, 5 Ecosystem Pillars & 80-Tool Verification Web App (`:8151`)
 
 [![Sovereign Tier](https://img.shields.io/badge/Sovereign-Tier_0-D4AF37?style=for-the-badge&logo=shield&logoColor=black)](https://github.com/1nc0gn30)
 [![Open Access](https://img.shields.io/badge/Access-100%25_Free_Unlocked-10B981?style=for-the-badge)](https://github.com/1nc0gn30)
-[![Obsidian Vault](https://img.shields.io/badge/Vault-1%2C778%2B_Notes_%C2%B7_20_Canvases_%C2%B7_23_Bases-7C3AED?style=for-the-badge)](http://127.0.0.1:8151)
-[![Verified Tools](https://img.shields.io/badge/Verified-76%2F76_PASS_(72_Core_%2B_4_Flagships)-38BDF8?style=for-the-badge)](http://127.0.0.1:8151)
+[![Obsidian Vault](https://img.shields.io/badge/Vault-1%2C800%2B_Notes_%C2%B7_21_Canvases_%C2%B7_24_Bases-7C3AED?style=for-the-badge)](http://127.0.0.1:8151)
+[![Verified Tools](https://img.shields.io/badge/Verified-80%2F80_PASS_Registry_Tools-38BDF8?style=for-the-badge)](http://127.0.0.1:8151)
 [![Mobile APKs](https://img.shields.io/badge/Android_APKs-7_F--Droid_%26_Play_Store_Packages-F59E0B?style=for-the-badge)](http://127.0.0.1:8151)
 
-**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`~/Documents/Obsidian Vault`) across **1,778+ Markdown notes**, **20 JSON Canvas 1.0 boards (`.canvas`)**, **23 Obsidian Relational Bases (`.base`)**, **5 Sovereign Ecosystem Pillars**, **7 Android / Wear OS APKs**, and **76 verified open-access developer & security tools** (`72` Studio tools + `4` ecosystem flagships).
+**Zoth Obsidian Tracker (`zoth-obsidian-tracker`)** is the dedicated sovereign web workstation (`http://127.0.0.1:8151`) and Unicode `U+2800` Braille TUI harness engineered to inspect, verify, and navigate the **Obsidian Second Brain Vault** (`~/Documents/Obsidian Vault`) across **1,800+ Markdown notes**, **21 JSON Canvas 1.0 boards (`.canvas`)**, **24 Obsidian Relational Bases (`.base`)**, **5 Sovereign Ecosystem Pillars**, **7 Android / Wear OS APKs**, and **80 registered open-access developer & security tools**.
 
 ---
 
