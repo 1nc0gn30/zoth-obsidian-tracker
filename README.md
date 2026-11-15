@@ -103,4 +103,4 @@ All tools in the Zoth Sovereign Arsenal are **100% free and open-access** with z
 
 ---
 
-**Engineered by Neal Frazier Tech (@1nc0gn30) • [NullAI Platform](https://nullai.tech)**
+**Engineered by Neal Frazier Tech (@1nc0gn30) • [GitHub (zoth-obsidian-tracker)](https://github.com/1nc0gn30/zoth-obsidian-tracker) • [NullAI Platform](https://nullai.tech)**

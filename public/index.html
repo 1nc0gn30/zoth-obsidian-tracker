@@ -42,7 +42,7 @@
         },
         "author": {
           "@type": "Person",
-          "name": "1nc0gn30",
+          "name": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
           "alternateName": "1nc0gn30",
           "url": "https://nullai.tech"
         }
@@ -63,7 +63,7 @@
             "name": "Are these developer tools free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, 100% free and open-access by default with zero paywalls, zero license modals, and zero artificial blur gates."
+              "text": "Yes, 100% free and open-access by default with zero paywalls, zero license modals, and zero artificial blur gates. Optional support is available via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) or Solana tip address GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK."
             }
           }
         ]
@@ -129,6 +129,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .obs-icon {
@@ -161,6 +162,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .obs-btn {
@@ -562,19 +564,31 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 4px 16px;
+      gap: 8px;
+      padding: 8px 16px;
       font-size: 0.72rem;
       font-family: var(--font-mono);
       color: var(--obs-text-muted);
+      overflow-wrap: anywhere;
     }
 
     @media (max-width: 820px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
       .obs-ribbon {
         display: none;
       }
       .obs-shell {
         flex-direction: column;
+        overflow: visible;
+      }
+      .obs-content {
+        overflow: visible;
+        min-height: 460px;
       }
       .obs-sidebar {
         width: 100%;
@@ -603,7 +617,11 @@
     <div class="obs-titlebar-right">
       <a href="http://127.0.0.1:3000" target="_blank" class="obs-btn">⚡ Zoth Studio :3000 ↗</a>
       <a href="obsidian://open?vault=Obsidian%20Vault&file=Studio%2FVerification%2FArsenal%20Verification%20%26%20Test%20Tracker" class="obs-btn">🔮 Open in Obsidian App</a>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" class="obs-btn obs-btn-coffee">☕ Buy Us a Coffee</a>
+      <div id="zoth-coffee-support-bar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="padding:4px 9px;border-radius:4px;background:#065F46;color:#FFFFFF;font-size:0.72rem;font-weight:700;border:1px solid rgba(255,255,255,0.18);">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="padding:4px 10px;border-radius:4px;background:#D4AF37;color:#08080B;font-size:0.74rem;font-weight:800;text-decoration:none;">☕ Buy Us a Coffee</a>
+        <button type="button" onclick="navigator.clipboard?.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK').catch(()=>{});this.textContent='✓ Solana Tip Copied';setTimeout(()=>{this.textContent='◎ SOL: GG2eQbVh...XdXoK';},1800);" title="Copy Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="padding:4px 9px;border-radius:4px;background:#047857;color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);font-size:0.72rem;font-weight:700;font-family:var(--font-mono);cursor:pointer;">◎ SOL: GG2eQbVh...XdXoK</button>
+      </div>
     </div>
   </div>
 
@@ -667,15 +685,15 @@
     <img src="" class="modal-img" id="modal-img" alt="Enlarged preview">
   </div>
 
-  <!-- Status Bar -->
-  <div class="obs-statusbar" style="padding-bottom: 58px;">
+  <!-- Status Bar Footer -->
+  <footer class="obs-statusbar">
     <div id="statusbar-left">
       <span>80/80 Registry Tools Verified</span> • <span>5 Ecosystem Pillars</span> • <span>7 Mobile APKs</span> • <span>0px Overflow</span>
     </div>
-    <div>
-      <span>Zero Paywalls</span> • <span>Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span>Zero Paywalls</span> • <span>Engineered by Neal Frazier Tech (@1nc0gn30) • <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer" style="color:var(--obs-cyan);text-decoration:none;">NullAI Platform</a></span> • <a href="https://github.com/1nc0gn30/zoth-obsidian-tracker" target="_blank" rel="noopener noreferrer" style="color:var(--obs-aurum);text-decoration:none;">GitHub</a> • <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="color:#fef08a;text-decoration:none;">☕ Buy Us a Coffee</a> • <span title="Solana Tip Address">SOL: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</span>
     </div>
-  </div>
+  </footer>
 
   <script>
     let allTools = [];
