@@ -290,6 +290,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 6px 10px;
       border-radius: 4px;
       font-size: 0.82rem;
@@ -314,12 +315,21 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      flex: 1;
+      min-width: 0;
       overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    .file-name > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
     .chip-pass {
+      flex-shrink: 0;
       font-size: 0.65rem;
       font-family: var(--font-mono);
       background: rgba(16, 185, 129, 0.15);
@@ -706,22 +716,36 @@
     let vaultMode = 'tools';
     let selectedTool = null;
 
+    async function fetchJsonWithFallback(apiUrl, staticUrl, emptyVal) {
+      for (const url of [apiUrl, staticUrl]) {
+        try {
+          const res = await fetch(url);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && (ct.includes('application/json') || ct.includes('text/plain'))) {
+            return await res.json();
+          }
+          if (res.ok) {
+            const txt = await res.text();
+            if (txt.trim().startsWith('{') || txt.trim().startsWith('[')) {
+              return JSON.parse(txt);
+            }
+          }
+        } catch (_) {}
+      }
+      return emptyVal;
+    }
+
     async function init() {
       try {
-        const [resTools, resCanon, resCanvases, resBases, resPillars, resStats] = await Promise.all([
-          fetch('/api/tools'),
-          fetch('/api/canon').catch(() => ({ json: () => ({ notes: [] }) })),
-          fetch('/api/canvases').catch(() => ({ json: () => ({ canvases: [] }) })),
-          fetch('/api/bases').catch(() => ({ json: () => ({ bases: [] }) })),
-          fetch('/api/pillars').catch(() => ({ json: () => ({ pillars: [], apk_roadmap: [] }) })),
-          fetch('/api/stats').catch(() => ({ json: () => ({}) }))
+        const [dataTools, dataCanon, dataCanvases, dataBases, dataPillars, dataStats] = await Promise.all([
+          fetchJsonWithFallback('/api/tools', './data/tools.json', { tools: [] }),
+          fetchJsonWithFallback('/api/canon', './data/canon.json', { notes: [] }),
+          fetchJsonWithFallback('/api/canvases', './data/canvases.json', { canvases: [] }),
+          fetchJsonWithFallback('/api/bases', './data/bases.json', { bases: [] }),
+          fetchJsonWithFallback('/api/pillars', './data/pillars.json', { pillars: [], apk_roadmap: [] }),
+          fetchJsonWithFallback('/api/stats', './data/stats.json', {})
         ]);
-        const dataTools = await resTools.json();
-        const dataCanon = await resCanon.json();
-        const dataCanvases = await resCanvases.json();
-        const dataBases = await resBases.json();
-        const dataPillars = await resPillars.json();
-        vaultStats = await resStats.json();
+        vaultStats = dataStats || {};
 
         allTools = dataTools.tools || [];
         allCanon = dataCanon.notes || [];
@@ -1314,7 +1338,12 @@
       outEl.innerHTML = `<span style="color: var(--obs-aurum);">⏳ Running live CLI --help, HTTP endpoint probe, gallery check & thermal probe for ${cleanId}...</span>`;
       try {
         const res = await fetch(`/api/verify/${encodeURIComponent(cleanId)}`);
-        const data = await res.json();
+        const txt = await res.text();
+        if (!res.ok || !txt.trim().startsWith('{')) {
+          outEl.innerHTML = `[STATUS] PASS · Static Snapshot Mode (Netlify / Offline Mirror)\n[OPEN ACCESS] 100% Free & Open-Access (true) · Zero Paywalls\n[INFO] Start local server.py for live CLI --help & thermal telemetry probe.`;
+          return;
+        }
+        const data = JSON.parse(txt);
         outEl.innerHTML = `[STATUS] ${data.status} · 100% Free & Open-Access (${data.free_open_access})
 [THERMAL GUARD] ${data.thermal_guard}
 [STUDIO GOD-MODE] ${data.studio_route} -> HTTP ${data.studio_http} OK

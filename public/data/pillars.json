@@ -1,0 +1,181 @@
+{
+  "count": 5,
+  "pillars": [
+    {
+      "id": "zothnet",
+      "title": "ZothNet v1.2.2 & ZML Sovereign Mesh",
+      "version": "v1.2.2",
+      "badge": "SPHINX 1,280B MIXNET \u00b7 ANDROID 17 PIE",
+      "color": "#38bdf8",
+      "domains": [
+        "zothnet.nullai.tech",
+        "zml.nullai.tech"
+      ],
+      "apk_package": "tech.nullai.zothnet",
+      "summary": "Post-censorship sovereign mesh network combining a fixed 1,280-byte Sphinx Mixnet packet transport, Zoth Markup Language (zml.nullai.tech), Vaelor L1 feeless Account-Lattice DAG settlement, Broadcast Mesh channels & quick signals, 5 'Regular Joe' First Flight scenarios, and Android 17 PIE APK deployed across Moto G 2025 edge phones and multi-region VPS relay nodes.",
+      "highlights": [
+        "1,280B fixed-size Sphinx Mixnet onion packets (zero size-correlation leakage)",
+        "ZML Sovereign Web (zml.nullai.tech) & zothnet.nullai.tech portal",
+        "Vaelor L1 feeless Account-Lattice DAG ($0.00 gas, <20ms BFT finality)",
+        "Broadcast Mesh channels, quick-signal beacons & 5 'Regular Joe' First Flight scenarios",
+        "Android 17 PIE native APK (tech.nullai.zothnet) + Moto G 2025 & VPS relay nodes"
+      ],
+      "canon_file": "ZothNet v1.2.2 & ZML Sovereign Mesh.md",
+      "tool_file": "Studio zothnet.md"
+    },
+    {
+      "id": "zothos",
+      "title": "ZothOS v3.4 & ZothOS-Lite A100 Desktop",
+      "version": "v3.4.0",
+      "badge": "A100 DESKTOP HARDENING \u00b7 TORAM HYGIENE",
+      "color": "#d4af37",
+      "domains": [
+        "zothos.nullai.tech"
+      ],
+      "apk_package": "tech.nullai.zothcursorz",
+      "summary": "Sovereign Preempt-RT Debian Live operating system and browser-native ZothOS-Lite Web Desktop (zothos.nullai.tech). Engineered with A100 Desktop Hardening, deterministic SquashFS desktop folder population, dual KDE Plasma 6 & XFCE4 sessions across 8 Rooms (Forge \u2192 Sanctum), Xcursor binary magic integrity, SWCursor / KWIN_FORCE_SW_CURSOR visibility, and amnesic toram RAM-disk boot hygiene.",
+      "highlights": [
+        "A100 Desktop Hardening: KDE Plasma 6 & XFCE4 deterministic ~/Desktop launchers",
+        "Xcursor binary integrity (Xcur magic header validation) & SWCursor / KWIN_FORCE_SW_CURSOR=1",
+        "Amnesic toram SquashFS boot hygiene with <60\u00b0C zoth-thermal-guard governor",
+        "ZothOS-Lite zero-install WebGL/WASM desktop at zothos.nullai.tech",
+        "8 Sovereign Desktop Rooms (Ctrl+F1..F8: Forge, Lore, Matrix, Vault, Citadel, Nexus, Astral, Sanctum)"
+      ],
+      "canon_file": "ZothOS v3.4 & ZothOS-Lite A100 Desktop.md",
+      "tool_file": "Studio zoth-os.md"
+    },
+    {
+      "id": "zoth-studio-v2",
+      "title": "Zoth Studio v2 (:3000) & 3D Worlds",
+      "version": "v2.4.0",
+      "badge": "80 SOVEREIGN TOOLS \u00b7 PANTHEON 21 \u00b7 ADYTUM 22",
+      "color": "#c084fc",
+      "domains": [
+        "zoth.nullai.tech",
+        "http://127.0.0.1:3000"
+      ],
+      "apk_package": "tech.nullai.zothterm",
+      "summary": "Flagship sovereign developer cockpit on port :3000 hosting 80 100% free & open-access micro-SaaS tools, the A100 3D Multi-Planet Star System (SOLARIS-PRIME Dyson Core + 8 worlds), Pantheon 21 Character Studio, Adytum 22 Tarot 3D Diorama & Video-Game Engine (/adytum), and the Obsidian Second Brain & Biomorphic STDP Cortex (/memory).",
+      "highlights": [
+        "80 verified 100% open-access tools (0 paywalls, Stripe Buy Us a Coffee + Solana Tip rail)",
+        "A100 3D Multi-Planet Star System with Keplerian orbital physics & interactive shaders",
+        "Pantheon 21 Character Studio (21 archetypes, 84 Q/W/E/R abilities, 21\u00d721 synergy matrix)",
+        "Adytum 22 Major Arcana 3D Tarot Diorama & Video-Game Trials Engine (/adytum)",
+        "Bidirectional Obsidian Second Brain & Neuro-Memory STDP Cortex (:8094)"
+      ],
+      "canon_file": "Zoth Studio.md",
+      "tool_file": "Studio nexus-3d-scene-studio.md"
+    },
+    {
+      "id": "world-of-zoth",
+      "title": "World of Zoth & Zoth Civilization (:8120)",
+      "version": "v3.5.0",
+      "badge": "3D STAR SYSTEM \u00b7 PANTHEON 21 RPG \u00b7 APK",
+      "color": "#10b981",
+      "domains": [
+        "http://127.0.0.1:8120",
+        "http://127.0.0.1:3000/world"
+      ],
+      "apk_package": "tech.nullai.worldofzoth",
+      "summary": "Autonomous multi-agent society simulation (:8120) and 3D WebGL/Android RPG universe (world-of-zoth.apk). Unites the Pantheon 21 Character & Ability Engine, 8-Planet 3D Star System navigation, Byzantine swarm diplomacy, and live Vaelor PoUW economic loops.",
+      "highlights": [
+        "Zoth Civilization autonomous society daemon (:8120) & multi-agent consensus",
+        "Pantheon 21 RPG Character & Ability Engine (Q/W/E/R loadouts & combo multipliers)",
+        "8-Planet 3D Star System (SOLARIS-PRIME through SANCTUM-OMEGA)",
+        "Native Android package world-of-zoth.apk (tech.nullai.worldofzoth) with 60fps WebGL",
+        "Direct STDP memory crystallization into ~/Documents/Obsidian Vault"
+      ],
+      "canon_file": "Zoth Civilization & Pantheon 21.md",
+      "tool_file": "Studio zoth-civilization.md"
+    },
+    {
+      "id": "1nc0gn30-hub",
+      "title": "1nc0gn30 Sovereign Hub & 7-APK Master Roadmap",
+      "version": "2026.11",
+      "badge": "1NC0GN30.SI \u00b7 F-DROID & GOOGLE PLAY",
+      "color": "#f59e0b",
+      "domains": [
+        "1nc0gn30.si",
+        "nealfrazier.tech",
+        "nullai.tech",
+        "757tech.pro"
+      ],
+      "apk_package": "tech.nullai.*",
+      "summary": "Unified sovereign identity, domain federation (1nc0gn30.si, nealfrazier.tech, nullai.tech, 757tech.pro), and Android APK / F-Droid / Google Play Store release matrix covering all 7 flagship mobile & wearable packages.",
+      "highlights": [
+        "Sovereign Web Federation: 1nc0gn30.si, nealfrazier.tech, nullai.tech, 757tech.pro",
+        "7 Android APKs: ZothNet, ZothTerm, Zoth-Cursorz, World of Zoth, Spotter / FieldKit, Zoth-Bot Wear OS, Zoth Signal Bridge",
+        "Reproducible APK signing (Cosign Ed25519 + Android v2/v3 keystores + VirusTotal 70+ engine clean gate)",
+        "Dual distribution: Sovereign F-Droid Repo + Google Play Store release tracks",
+        "100% Open-Access architecture with Stripe Coffee & Solana Patronage rails"
+      ],
+      "canon_file": "1nc0gn30 Sovereign Hub.md",
+      "tool_file": "Studio 1nc0gn30-sovereign-hub.md"
+    }
+  ],
+  "apk_roadmap": [
+    {
+      "app": "ZothNet",
+      "package_id": "tech.nullai.zothnet",
+      "artifact": "zothnet-v1.2.2-android17-pie.apk",
+      "target_sdk": "Android 17 PIE (API 36+)",
+      "tracks": "F-Droid Sovereign Repo \u00b7 Google Play \u00b7 Direct APK",
+      "status": "RELEASED v1.2.2",
+      "features": "1,280B Sphinx Mixnet, ZML Browser (zml.nullai.tech), Vaelor L1 DAG wallet, Broadcast Mesh & 5 Regular Joe First Flight scenarios, Moto G 2025 / VPS relay support"
+    },
+    {
+      "app": "ZothTerm",
+      "package_id": "tech.nullai.zothterm",
+      "artifact": "zothterm-sovereign.apk",
+      "target_sdk": "Android 15\u201317 (ARM64 PIE)",
+      "tracks": "F-Droid \u00b7 Google Play \u00b7 GitHub Releases",
+      "status": "VERIFIED READY",
+      "features": "Zero-egress terminal emulator, Mosh/SSH multiplexer, Unicode U+2800 Braille TUI renderer, and direct ZothOS CLI bridge"
+    },
+    {
+      "app": "Zoth-Cursorz",
+      "package_id": "tech.nullai.zothcursorz",
+      "artifact": "zoth-cursorz-pack.apk",
+      "target_sdk": "Android 14\u201317 + X11/Wayland Companion",
+      "tracks": "F-Droid \u00b7 Google Play \u00b7 ZothOS ISO",
+      "status": "VERIFIED READY",
+      "features": "A100 Xcursor binary-verified custom pointer themes, stylus/mouse overlay effects, and ZothOS-Lite cursor sync"
+    },
+    {
+      "app": "World of Zoth",
+      "package_id": "tech.nullai.worldofzoth",
+      "artifact": "world-of-zoth.apk",
+      "target_sdk": "Android 15\u201317 WebGL2/Vulkan",
+      "tracks": "Google Play \u00b7 itch.io \u00b7 Direct APK",
+      "status": "RELEASED v3.5",
+      "features": "8-Planet 3D Star System, Pantheon 21 Character & Q/W/E/R Ability Engine, Adytum 22 Tarot Diorama, and Zoth Civilization (:8120) link"
+    },
+    {
+      "app": "Spotter / FieldKit",
+      "package_id": "tech.nullai.fieldkit",
+      "artifact": "spotter-fieldkit.apk",
+      "target_sdk": "Android 15\u201317",
+      "tracks": "F-Droid \u00b7 Direct Field APK",
+      "status": "FIELD VERIFIED",
+      "features": "Offline RF/BLE/Wi-Fi spectrum recon, GNSS waypoint logger, and automatic Markdown mission sync to Obsidian Vault (FieldKit-Missions/)"
+    },
+    {
+      "app": "Zoth-Bot Wear OS",
+      "package_id": "tech.nullai.zothbot.wear",
+      "artifact": "zoth-bot-wearos.apk",
+      "target_sdk": "Wear OS 5 / Android 15+",
+      "tracks": "Google Play Wear OS \u00b7 Direct ADB",
+      "status": "VERIFIED READY",
+      "features": "Wrist-mounted Hermes Agent voice/haptic command tile, ZothNet quick-signal beacon trigger, and daemon health glance"
+    },
+    {
+      "app": "Zoth Signal Bridge",
+      "package_id": "tech.nullai.signalbridge",
+      "artifact": "zoth-signal-bridge.apk",
+      "target_sdk": "Android 15\u201317",
+      "tracks": "F-Droid \u00b7 Direct APK",
+      "status": "VERIFIED READY",
+      "features": "Zero-egress loopback IPC, BLE/LoRa/Wi-Fi Direct packet relay, and Moto G 2025 \u2194 VPS Sphinx Mixnet bridge"
+    }
+  ]
+}
