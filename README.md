@@ -104,3 +104,24 @@ All tools in the Zoth Sovereign Arsenal are **100% free and open-access** with z
 ---
 
 **Engineered by Neal Frazier Tech (@1nc0gn30) • [GitHub (zoth-obsidian-tracker)](https://github.com/1nc0gn30/zoth-obsidian-tracker) • [NullAI Platform](https://nullai.tech)**
+
+## Sovereign Surfaces
+
+_Machine-generated surface inventory (docs/tools/layerD_probe.py). Do not hand-edit; re-run the probe instead.
+
+**What it does.** Zoth Obsidian Tracker — Zoth Obsidian Arsenal Tracker & Ecosystem Pillars CLI
+
+**Category.** Swarm & Core  ·  **Version.** 1.2.0  ·  **Execution type.** `local_cli`
+
+**Architecture & port.** Canonical source: `~/NullAITech/zoth-obsidian-tracker`. Assigned `localPort` **8151** (`http://127.0.0.1:8151`).
+
+**ZothOS CLI usage.**
+
+```bash
+zoth-obsidian-tracker --help     # exit 0
+zoth-obsidian-tracker --json     # exit 0
+```
+
+**Zoth Studio route.** https://zoth.nullai.tech/tools/zoth-obsidian-tracker
+
+_Verified 2026-11-15 across the three install surfaces (`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._
