@@ -741,11 +741,57 @@ def load_all_bases():
     return items
 
 
+_RE_LOOPBACK_HOST = re.compile(r"^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$", re.I)
+_RE_LOOPBACK_ORIGIN = re.compile(r"^https?://(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$", re.I)
+
+
 class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=PUBLIC_DIR, **kwargs)
 
+    # -- Fleet hardening: loopback-only host/origin, loopback-only CORS ----
+    def _check_loopback_host(self):
+        host = (self.headers.get("Host") or "").strip()
+        if not host:
+            return True
+        if not _RE_LOOPBACK_HOST.match(host):
+            self.send_error(403, "Forbidden host header (loopback only)")
+            return False
+        return True
+
+    def _send_loopback_cors(self):
+        origin = (self.headers.get("Origin") or "").strip()
+        if origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:") or origin in ("http://127.0.0.1", "http://localhost"):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+
+    def list_directory(self, path):
+        # Never render directory listings (assets/ data/ recordings/ lack index.html).
+        self.send_error(404, "Not found")
+        return None
+
+    def end_headers(self):
+        # Hardened defaults on EVERY response (JSON, images, static, errors).
+        # No X-Frame-Options by fleet rule (breaks :3000 iframe embed).
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        super().end_headers()
+
+    def _send_json(self, payload, status=200):
+        body = json.dumps(payload, indent=2).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self._send_loopback_cors()
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
+        # GET is read-only: Host allowlist suffices (same posture as the vault
+        # service). Mutating verbs would additionally require the Origin check.
+        if not self._check_loopback_host():
+            return
         parsed_path = self.path.split("?")[0]
 
         # Health endpoints
@@ -754,14 +800,10 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
             canvases = load_all_canvases()
             bases = load_all_bases()
             canon = load_all_canon()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
             resp = {
                 "status": "healthy",
                 "app": "zoth-obsidian-tracker",
-                "vault": VAULT_DIR,
+                "vault": os.path.basename(os.path.normpath(VAULT_DIR)),
                 "verified_tools": len(tools),
                 "core_studio_tools": 80,
                 "canon_wiki_notes": len(canon),
@@ -771,33 +813,25 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
                 "mobile_apks": len(ANDROID_APK_ROADMAP),
                 "port": 8151
             }
-            self.wfile.write(json.dumps(resp, indent=2).encode())
+            self._send_json(resp)
             return
 
         # API Ecosystem Pillars & Mobile APK Roadmap
         if parsed_path == "/api/pillars":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps({
+            self._send_json({
                 "count": len(ECOSYSTEM_PILLARS),
                 "pillars": ECOSYSTEM_PILLARS,
                 "apk_roadmap": ANDROID_APK_ROADMAP
-            }, indent=2).encode())
+            })
             return
 
         # API Tools list
         if parsed_path == "/api/tools":
             parsed_tools = load_all_tools()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps({
+            self._send_json({
                 "count": len(parsed_tools),
                 "tools": parsed_tools
-            }, indent=2).encode())
+            })
             return
 
         # API Stats
@@ -808,10 +842,6 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
             canvases = load_all_canvases()
             bases = load_all_bases()
             canon = load_all_canon()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
             stats = {
                 "total_tools": len(tools),
                 "verified_tools": len(tools),
@@ -828,37 +858,25 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
                 "max_overflow_px": 0,
                 "console_errors": 0
             }
-            self.wfile.write(json.dumps(stats, indent=2).encode())
+            self._send_json(stats)
             return
 
         # API Canon & Wiki Notes
         if parsed_path == "/api/canon":
             items = load_all_canon()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps({"count": len(items), "notes": items}, indent=2).encode())
+            self._send_json({"count": len(items), "notes": items})
             return
 
         # API JSON Canvases (.canvas)
         if parsed_path == "/api/canvases":
             items = load_all_canvases()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps({"count": len(items), "canvases": items}, indent=2).encode())
+            self._send_json({"count": len(items), "canvases": items})
             return
 
         # API Obsidian Bases (.base)
         if parsed_path == "/api/bases":
             items = load_all_bases()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps({"count": len(items), "bases": items}, indent=2).encode())
+            self._send_json({"count": len(items), "bases": items})
             return
 
         # API Live End-to-End Tool Verification
@@ -947,11 +965,7 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
                 "studio_shot_kb": st_kb,
                 "thermal_guard": thermal_str
             }
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.end_headers()
-            self.wfile.write(json.dumps(payload, indent=2).encode())
+            self._send_json(payload)
             return
 
         # Serve attachments directly from Obsidian Vault
@@ -959,12 +973,14 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
             shot_name = os.path.basename(parsed_path)
             shot_path = os.path.join(ATTACH_DIR, shot_name)
             if os.path.exists(shot_path):
+                with open(shot_path, "rb") as f:
+                    data = f.read()
                 self.send_response(200)
                 self.send_header("Content-Type", "image/jpeg")
+                self.send_header("Content-Length", str(len(data)))
                 self.send_header("Cache-Control", "public, max-age=3600")
                 self.end_headers()
-                with open(shot_path, "rb") as f:
-                    self.wfile.write(f.read())
+                self.wfile.write(data)
                 return
             else:
                 self.send_error(404, f"Attachment {shot_name} not found")
@@ -973,10 +989,10 @@ class ObsidianTrackerHandler(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
-def run(port=8151):
+def run(port=8151, host="127.0.0.1"):
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", port), ObsidianTrackerHandler) as httpd:
-        print(f"Zoth Obsidian Tracker Web App listening on http://127.0.0.1:{port}")
+    with socketserver.TCPServer((host, port), ObsidianTrackerHandler) as httpd:
+        print(f"Zoth Obsidian Tracker Web App listening on http://{host}:{port}")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -986,5 +1002,7 @@ def run(port=8151):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Zoth Obsidian Arsenal Tracker Web App")
     parser.add_argument("--port", type=int, default=8151, help="Port to listen on (default 8151)")
+    parser.add_argument("--host", type=str, default="127.0.0.1",
+                        help="Bind address (default loopback; set explicitly for LAN)")
     args = parser.parse_args()
-    run(port=args.port)
+    run(port=args.port, host=args.host)

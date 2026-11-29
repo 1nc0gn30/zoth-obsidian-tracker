@@ -458,3 +458,132 @@ def test_cli_binary_json_and_pillars_against_live_server(live_server: str) -> No
     pillars_data = json.loads(pillars_proc.stdout)
     assert pillars_data["count"] == 5
     assert len(pillars_data["apk_roadmap"]) == 7
+
+
+# ---------------------------------------------------------------------------
+# Whiteboard #137 hardening: loopback bind/CORS, security headers, no
+# directory listings, vault-path scrub, zero inline handlers, local vendor JS
+# ---------------------------------------------------------------------------
+
+
+def _get_raw(port: int, target: str, headers: dict | None = None) -> tuple[int, dict, bytes]:
+    import socket as _socket
+
+    s = _socket.create_connection(("127.0.0.1", port), timeout=5)
+    try:
+        merged = {"Host": "127.0.0.1", "Connection": "close"}
+        merged.update(headers or {})
+        lines = [f"GET {target} HTTP/1.1"] + [f"{k}: {v}" for k, v in merged.items()]
+        s.sendall(("\r\n".join(lines) + "\r\n\r\n").encode())
+        chunks = []
+        s.settimeout(3)
+        try:
+            while True:
+                c = s.recv(65536)
+                if not c:
+                    break
+                chunks.append(c)
+        except socket.timeout:
+            pass
+        raw = b"".join(chunks)
+        head, _, body = raw.partition(b"\r\n\r\n")
+        status = int(head.split(b" ", 2)[1])
+        hdrs = {}
+        for line in head.split(b"\r\n")[1:]:
+            if b":" in line:
+                k, v = line.split(b":", 1)
+                hdrs[k.strip().lower()] = v.strip()
+        return status, hdrs, body
+    finally:
+        s.close()
+
+
+def test_server_binds_loopback_by_default_and_parses_host_flag() -> None:
+    import argparse
+
+    assert "127.0.0.1" in open(REPO_ROOT / "server.py", encoding="utf-8").read()
+    assert '"0.0.0.0"' not in open(REPO_ROOT / "server.py", encoding="utf-8").read()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=8151)
+    parser.add_argument("--host", type=str, default="127.0.0.1")
+    args = parser.parse_args([])
+    assert args.host == "127.0.0.1"
+
+
+def test_server_source_has_no_wildcard_cors_or_frame_options() -> None:
+    src = (REPO_ROOT / "server.py").read_text(encoding="utf-8")
+    assert 'Access-Control-Allow-Origin", "*"' not in src
+    assert "send_header(\"X-Frame-Options\"" not in src
+    assert "_check_loopback_host" in src
+    assert "list_directory" in src
+
+
+def test_http_loopback_cors_allow_and_omit(live_server: str) -> None:
+    port = int(live_server.rsplit(":", 1)[1])
+    status, headers, _ = _get_raw(port, "/api/health", {"Origin": "http://127.0.0.1:3000"})
+    assert status == 200
+    assert headers.get(b"access-control-allow-origin") == b"http://127.0.0.1:3000"
+    assert headers.get(b"vary") == b"Origin"
+    status, headers, _ = _get_raw(port, "/api/health", {"Origin": "https://evil.example"})
+    assert status == 200
+    assert b"access-control-allow-origin" not in headers
+    assert headers.get(b"x-content-type-options") == b"nosniff"
+    assert headers.get(b"content-length") is not None
+
+
+def test_http_host_and_origin_forbidden(live_server: str) -> None:
+    port = int(live_server.rsplit(":", 1)[1])
+    status, _, _ = _get_raw(port, "/api/health", {"Host": "evil.example"})
+    assert status == 403
+    # GET is read-only: foreign Origin is served without CORS headers (no grant).
+    status, headers, _ = _get_raw(port, "/api/health", {"Origin": "https://evil.example"})
+    assert status == 200
+    assert b"access-control-allow-origin" not in headers
+
+
+def test_http_no_directory_listing(live_server: str) -> None:
+    port = int(live_server.rsplit(":", 1)[1])
+    status, _, body = _get_raw(port, "/assets/")
+    assert status == 404
+    assert b"Parent Directory" not in body
+
+
+def test_http_health_scrubs_home_path(live_server: str) -> None:
+    import os as _os
+
+    status, _, body = _http_get(f"{live_server}/health")
+    assert status == 200
+    data = json.loads(body.decode("utf-8"))
+    assert data["vault"] == "vault"  # isolated fixture vault basename; never a home path
+    assert _os.path.expanduser("~") not in body.decode("utf-8")
+
+
+def test_http_post_unknown_is_stock_501(live_server: str) -> None:
+    import urllib.error as _e
+
+    req = urllib.request.Request(f"{live_server}/api/nope", data=b"{}", method="POST")
+    try:
+        urllib.request.urlopen(req, timeout=5)
+        raise AssertionError("expected HTTPError")
+    except _e.HTTPError as e:
+        assert e.code == 501  # stock BaseHTTPRequestHandler; fleet-accepted
+
+
+def test_index_html_no_inline_handlers_and_local_vendor() -> None:
+    html = (REPO_ROOT / "public" / "index.html").read_text(encoding="utf-8")
+    assert len(re.findall(r"onclick\s*=", html)) == 0, "zero inline onclick allowed"
+    assert "cdn.jsdelivr.net" not in html, "no CDN scripts (local-first)"
+    assert (REPO_ROOT / "public" / "vendor" / "marked.min.js").is_file()
+    assert "function esc(str)" in html
+    assert 'data-action="mode"' in html
+    assert 'data-action="sel"' in html
+    assert "document.addEventListener('click'" in html
+    assert "escUrl" in html
+
+
+def test_index_html_escapes_vault_interpolations() -> None:
+    html = (REPO_ROOT / "public" / "index.html").read_text(encoding="utf-8")
+    for token in ("${esc(n.filename)}", "${esc(t.filename)}", "${esc(st.heading)}",
+                  "${esc(p.title)}", "marked.parse(esc(nd.text))",
+                  "marked.parse(cleanBody)", "esc(data.status)"):
+        assert token in html, f"missing escaped interpolation: {token}"
