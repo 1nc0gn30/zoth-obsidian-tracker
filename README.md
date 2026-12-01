@@ -27,6 +27,8 @@
 
 ## 🏛️ Architecture & Five Interactive Vault Modes
 
+Shareable mode links: the `⧉ Copy Mode Link` control copies a `?mode=<panel>` URL (`tools|pillars|canon|canvases|bases`) that replays the exact vault mode on open (allowlist-validated, applied after registry data loads).
+
 ```mermaid
 flowchart LR
     subgraph Vault["Obsidian Second Brain Vault (~/Documents/Obsidian Vault)"]

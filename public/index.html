@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
   <title>zs-obsidian-tracker.nullai.tech — Zoth Sovereign Arsenal Obsidian Tracker</title>
   <meta name="description" content="Obsidian-styled sovereign verification and testing dashboard with live interaction screenrecordings and dual-viewport telemetry for all 72 Zoth tools.">
 
@@ -631,6 +632,7 @@
         <span style="padding:4px 9px;border-radius:4px;background:#065F46;color:#FFFFFF;font-size:0.72rem;font-weight:700;border:1px solid rgba(255,255,255,0.18);">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
         <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="padding:4px 10px;border-radius:4px;background:#D4AF37;color:#08080B;font-size:0.74rem;font-weight:800;text-decoration:none;">☕ Buy Us a Coffee</a>
         <button type="button" data-action="copy-sol" title="Copy Solana Tip Address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="padding:4px 9px;border-radius:4px;background:#047857;color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);font-size:0.72rem;font-weight:700;font-family:var(--font-mono);cursor:pointer;">◎ SOL: GG2eQbVh...XdXoK</button>
+      <button type="button" data-action="copy-mode-link" title="Copy shareable link to this vault mode" aria-label="Copy shareable vault mode link" style="padding:4px 9px;border-radius:4px;background:transparent;color:var(--obs-text-normal);border:1px solid var(--obs-border);font-size:0.72rem;font-weight:700;font-family:var(--font-mono);cursor:pointer;">⧉ Copy Mode Link</button>
       </div>
     </div>
   </div>
@@ -751,6 +753,7 @@
       else if (action === 'close-modal') closeModal();
       else if (action === 'braille') setBrailleMode(btn.getAttribute('data-mode'));
       else if (action === 'copy-braille') copyBrailleFrame(btn.getAttribute('data-title'));
+      else if (action === 'copy-mode-link') copyModeLink(btn);
       else if (action === 'verify') runLiveVerification(btn.getAttribute('data-id'));
     });
     function copySolana(btn) {
@@ -815,8 +818,50 @@
         if (allTools.length > 0) {
           selectTool(allTools[0]);
         }
+        applyModeFromURL();
       } catch (err) {
         document.getElementById('file-list').innerHTML = `<div style="color: #ef4444; padding: 10px;">Error: ${esc(err.message)}</div>`;
+      }
+    }
+
+    // --- Shareable Vault Mode Links (?mode=) — one-shot, allowlist-validated ---
+    const VAULT_MODES = ['tools', 'pillars', 'canon', 'canvases', 'bases'];
+    let __modeLinkConsumed = false;
+
+    function applyModeFromURL() {
+      if (__modeLinkConsumed) return null;
+      __modeLinkConsumed = true;
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) { return null; }
+      const m = params.get('mode');
+      if (m && VAULT_MODES.includes(m) && m !== vaultMode) {
+        switchVaultMode(m);
+        return m;
+      }
+      return null;
+    }
+
+    function copyModeLink(btn) {
+      const q = new URLSearchParams();
+      q.set('mode', VAULT_MODES.includes(vaultMode) ? vaultMode : 'tools');
+      const url = window.location.origin + window.location.pathname + '?' + q.toString();
+      const done = () => { if (btn) btn.textContent = '✓ Mode Link Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => { if (btn) btn.textContent = 'Copy Blocked'; });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {
+          if (btn) btn.textContent = 'Copy Blocked';
+        }
+        ta.remove();
       }
     }
 
