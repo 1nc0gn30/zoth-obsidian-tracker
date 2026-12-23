@@ -91,8 +91,8 @@ Static fallback copies of the JSON payloads live in `public/data/` (`tools.json`
 ## Five Ecosystem Pillars
 
 1. **ZothNet v1.2.2 & ZML Mesh** (`v1.2.2`) — 1,280-byte Sphinx Mixnet packets, ZML (`zml.nullai.tech`), Vaelor L1 Account-Lattice DAG, Broadcast Mesh channels, 5 First Flight scenarios, Android 17 PIE APK on Moto G 2025 and VPS relays.
-2. **ZothOS v3.4 & ZothOS-Lite** (`v3.4.0`, `zothos.nullai.tech`) — A100 desktop setup, SquashFS `~/Desktop` launchers, KDE Plasma 6 and XFCE4 sessions across 8 rooms, Xcursor (`Xcur`) checks, `SWCursor` / `KWIN_FORCE_SW_CURSOR=1` cursor handling, `toram` RAM-disk boot option.
-3. **Zoth Studio v2** (`v2.4.0`, `zoth.nullai.tech`, `:3000`) — 80 open-access tools, A100 3D Multi-Planet Star System (`SOLARIS-PRIME` + 8 worlds), Pantheon 21 Character Studio, Adytum 22 Tarot 3D Diorama and game engine (`/adytum`).
+2. **ZothOS v3.4 & ZothOS-Lite** (`v3.4.0`, `zoth.tech/os`) — A100 desktop setup, SquashFS `~/Desktop` launchers, KDE Plasma 6 and XFCE4 sessions across 8 rooms, Xcursor (`Xcur`) checks, `SWCursor` / `KWIN_FORCE_SW_CURSOR=1` cursor handling, `toram` RAM-disk boot option.
+3. **Zoth Studio v2** (`v2.4.0`, `zoth.tech`, `:3000`) — 80 open-access tools, A100 3D Multi-Planet Star System (`SOLARIS-PRIME` + 8 worlds), Pantheon 21 Character Studio, Adytum 22 Tarot 3D Diorama and game engine (`/adytum`).
 4. **World of Zoth & Zoth Civilization** (`v3.5.0`, `:8120`) — Pantheon 21 ability set (84 Q/W/E/R abilities, 21x21 synergy matrix), multi-planet exploration, multi-agent society simulation, Android APK `tech.nullai.worldofzoth`.
 5. **1nc0gn30 Hub & 7-APK Roadmap** (`2026.11`, `1nc0gn30.si`, `nealfrazier.tech`, `nullai.tech`) — release matrix for F-Droid and Google Play Store (see table below).
 
@@ -157,7 +157,7 @@ zoth-obsidian-tracker --help     # exit 0
 zoth-obsidian-tracker --json     # exit 0
 ```
 
-**Zoth Studio route.** https://zoth.nullai.tech/tools/zoth-obsidian-tracker
+**Zoth Studio route.** https://zoth.tech/tools/zoth-obsidian-tracker
 
 _Verified 2026-11-15 across the three install surfaces (`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._
 

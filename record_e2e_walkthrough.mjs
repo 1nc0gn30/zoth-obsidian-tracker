@@ -91,7 +91,7 @@ const send = (method, params = {}) => new Promise((resolve) => {
 function getDomainPayload(toolId) {
   const id = toolId.toLowerCase();
   if (id.includes('osint') || id.includes('shodan') || id.includes('sub-sweep') || id.includes('recon')) {
-    return 'zoth.nullai.tech';
+    return 'zoth.tech';
   }
   if (id.includes('etsy') || id.includes('shopify') || id.includes('pod') || id.includes('storefront')) {
     return 'Sovereign Cyber-Deck Mechanical Keycap Set — 24K Gold Edition';
@@ -108,7 +108,7 @@ function getDomainPayload(toolId) {
   if (id.includes('pixel-cast')) {
     return '100.123.168.18:36073';
   }
-  return 'sovereign://zoth.nullai.tech/verify?grade=100&egress=0';
+  return 'sovereign://zoth.tech/verify?grade=100&egress=0';
 }
 
 async function main() {

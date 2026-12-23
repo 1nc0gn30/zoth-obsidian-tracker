@@ -21,12 +21,12 @@ ECOSYSTEM_PILLARS = [
         "version": "v1.2.2",
         "badge": "SPHINX 1,280B MIXNET · ANDROID 17 PIE",
         "color": "#38bdf8",
-        "domains": ["zothnet.nullai.tech", "zml.nullai.tech"],
+        "domains": ["zoth.tech/net", "zml.nullai.tech"],
         "apk_package": "tech.nullai.zothnet",
         "summary": "Post-censorship sovereign mesh network combining a fixed 1,280-byte Sphinx Mixnet packet transport, Zoth Markup Language (zml.nullai.tech), Vaelor L1 feeless Account-Lattice DAG settlement, Broadcast Mesh channels & quick signals, 5 'Regular Joe' First Flight scenarios, and Android 17 PIE APK deployed across Moto G 2025 edge phones and multi-region VPS relay nodes.",
         "highlights": [
             "1,280B fixed-size Sphinx Mixnet onion packets (zero size-correlation leakage)",
-            "ZML Sovereign Web (zml.nullai.tech) & zothnet.nullai.tech portal",
+            "ZML Sovereign Web (zml.nullai.tech) & zoth.tech/net portal",
             "Vaelor L1 feeless Account-Lattice DAG ($0.00 gas, <20ms BFT finality)",
             "Broadcast Mesh channels, quick-signal beacons & 5 'Regular Joe' First Flight scenarios",
             "Android 17 PIE native APK (tech.nullai.zothnet) + Moto G 2025 & VPS relay nodes"
@@ -40,14 +40,14 @@ ECOSYSTEM_PILLARS = [
         "version": "v3.4.0",
         "badge": "A100 DESKTOP HARDENING · TORAM HYGIENE",
         "color": "#d4af37",
-        "domains": ["zothos.nullai.tech"],
+        "domains": ["zoth.tech/os"],
         "apk_package": "tech.nullai.zothcursorz",
-        "summary": "Sovereign Preempt-RT Debian Live operating system and browser-native ZothOS-Lite Web Desktop (zothos.nullai.tech). Engineered with A100 Desktop Hardening, deterministic SquashFS desktop folder population, dual KDE Plasma 6 & XFCE4 sessions across 8 Rooms (Forge → Sanctum), Xcursor binary magic integrity, SWCursor / KWIN_FORCE_SW_CURSOR visibility, and amnesic toram RAM-disk boot hygiene.",
+        "summary": "Sovereign Preempt-RT Debian Live operating system and browser-native ZothOS-Lite Web Desktop (zoth.tech/os). Engineered with A100 Desktop Hardening, deterministic SquashFS desktop folder population, dual KDE Plasma 6 & XFCE4 sessions across 8 Rooms (Forge → Sanctum), Xcursor binary magic integrity, SWCursor / KWIN_FORCE_SW_CURSOR visibility, and amnesic toram RAM-disk boot hygiene.",
         "highlights": [
             "A100 Desktop Hardening: KDE Plasma 6 & XFCE4 deterministic ~/Desktop launchers",
             "Xcursor binary integrity (Xcur magic header validation) & SWCursor / KWIN_FORCE_SW_CURSOR=1",
             "Amnesic toram SquashFS boot hygiene with <60°C zoth-thermal-guard governor",
-            "ZothOS-Lite zero-install WebGL/WASM desktop at zothos.nullai.tech",
+            "ZothOS-Lite zero-install WebGL/WASM desktop at zoth.tech/os",
             "8 Sovereign Desktop Rooms (Ctrl+F1..F8: Forge, Lore, Matrix, Vault, Citadel, Nexus, Astral, Sanctum)"
         ],
         "canon_file": "ZothOS v3.4 & ZothOS-Lite A100 Desktop.md",
@@ -59,7 +59,7 @@ ECOSYSTEM_PILLARS = [
         "version": "v2.4.0",
         "badge": "80 SOVEREIGN TOOLS · PANTHEON 21 · ADYTUM 22",
         "color": "#c084fc",
-        "domains": ["zoth.nullai.tech", "http://127.0.0.1:3000"],
+        "domains": ["zoth.tech", "http://127.0.0.1:3000"],
         "apk_package": "tech.nullai.zothterm",
         "summary": "Flagship sovereign developer cockpit on port :3000 hosting 80 100% free & open-access micro-SaaS tools, the A100 3D Multi-Planet Star System (SOLARIS-PRIME Dyson Core + 8 worlds), Pantheon 21 Character Studio, Adytum 22 Tarot 3D Diorama & Video-Game Engine (/adytum), and the Obsidian Second Brain & Biomorphic STDP Cortex (/memory).",
         "highlights": [
@@ -186,11 +186,11 @@ BUILT_IN_CANON_NOTES = [
             "title": "ZothNet v1.2.2 & ZML Sovereign Mesh Architecture",
             "category": "Sovereign-Mesh",
             "version": "1.2.2",
-            "domains": "zothnet.nullai.tech, zml.nullai.tech",
+            "domains": "zoth.tech/net, zml.nullai.tech",
             "apk": "tech.nullai.zothnet",
             "status": "CANONICAL"
         },
-        "body": r"""# 🌐 ZothNet v1.2.2 & ZML Sovereign Mesh (`zothnet.nullai.tech` · `zml.nullai.tech`)
+        "body": r"""# 🌐 ZothNet v1.2.2 & ZML Sovereign Mesh (`zoth.tech/net` · `zml.nullai.tech`)
 
 > [!abstract] Executive Summary
 > **ZothNet v1.2.2 (`zothnet`)** is the post-censorship, metadata-resistant sovereign mesh and communication layer of the NullAI / ZothOS ecosystem. It unites a **1,280-byte fixed-size Sphinx Mixnet packet engine**, the **Zoth Markup Language (`zml.nullai.tech`)** low-bandwidth hypertext protocol, **Vaelor Layer-1 feeless Account-Lattice DAG** micro-settlements, **Broadcast Mesh** channels & quick signals, **5 "Regular Joe" First Flight scenarios**, and a production **Android 17 PIE APK (`tech.nullai.zothnet`)** running across **Moto G 2025** hardware relays and multi-region VPS nodes.
@@ -200,7 +200,7 @@ BUILT_IN_CANON_NOTES = [
 | Subsystem | Specification | Sovereign Guarantee |
 | :--- | :--- | :--- |
 | **Sphinx Mixnet Cell** | Fixed `1,280 Bytes` (`1280B`) per hop | Eliminates packet-size correlation & timing watermarking across multi-hop onion relays |
-| **ZML Sovereign Web** | `zml.nullai.tech` & `zothnet.nullai.tech` | Deterministic semantic markup rendering in <14 KB with zero third-party trackers |
+| **ZML Sovereign Web** | `zml.nullai.tech` & `zoth.tech/net` | Deterministic semantic markup rendering in <14 KB with zero third-party trackers |
 | **Vaelor L1 DAG Rail** | Asynchronous Account-Lattice (`◈ VLR`) | `$0.00` gas fees, `<20ms` BFT finality, sub-20ms SHA-256 anti-spam PoW stamp |
 | **Broadcast Mesh** | Channels + 1-Tap Quick Signals | Instant neighborhood/fleet status beacons (`ALL CLEAR`, `RELAY UP`, `NEED ASSIST`, `OFF-GRID SYNC`) |
 | **Android 17 PIE APK** | `tech.nullai.zothnet` (`arm64-v8a` PIE) | Full Position-Independent Executable binary hardening for Android 17+ |
@@ -231,13 +231,13 @@ $$\|P_k\|_{h} \equiv 1280\text{ Bytes}, \quad \forall k, h$$
             "title": "ZothOS v3.4 & ZothOS-Lite A100 Desktop Hardening",
             "category": "Operating-System",
             "version": "3.4.0",
-            "domains": "zothos.nullai.tech",
+            "domains": "zoth.tech/os",
             "status": "CANONICAL"
         },
-        "body": """# 🖥️ ZothOS v3.4 & ZothOS-Lite A100 Desktop (`zothos.nullai.tech`)
+        "body": """# 🖥️ ZothOS v3.4 & ZothOS-Lite A100 Desktop (`zoth.tech/os`)
 
 > [!abstract] Executive Summary
-> **ZothOS v3.4** and **ZothOS-Lite (`zothos.nullai.tech`)** deliver a deterministic, zero-egress Linux workstation across bare-metal ISO boots, QEMU/KVM hypervisors, and instant WebGL/WASM browser sessions. Engineered under the **A100 Linux ISO Desktop Hardening Protocol**, v3.4 enforces SquashFS desktop launcher determinism, KDE Plasma 6 & XFCE4 parity, Xcursor binary magic integrity, hardware/software cursor visibility (`SWCursor` / `KWIN_FORCE_SW_CURSOR=1`), and amnesic `toram` boot hygiene.
+> **ZothOS v3.4** and **ZothOS-Lite (`zoth.tech/os`)** deliver a deterministic, zero-egress Linux workstation across bare-metal ISO boots, QEMU/KVM hypervisors, and instant WebGL/WASM browser sessions. Engineered under the **A100 Linux ISO Desktop Hardening Protocol**, v3.4 enforces SquashFS desktop launcher determinism, KDE Plasma 6 & XFCE4 parity, Xcursor binary magic integrity, hardware/software cursor visibility (`SWCursor` / `KWIN_FORCE_SW_CURSOR=1`), and amnesic `toram` boot hygiene.
 
 ## 1. A100 Linux ISO Desktop Hardening Matrix
 
@@ -248,7 +248,7 @@ $$\|P_k\|_{h} \equiv 1280\text{ Bytes}, \quad \forall k, h$$
 | **Xcursor Binary Integrity** | Every cursor file in `/usr/share/icons/zoth-cursorz/cursors/` validated for `Xcur` (`0x58637572`) header | Prevents invisible/corrupted pointers in X11 & Wayland |
 | **VM & Bare-Metal Cursor Visibility** | `SWCursor "true"` in Xorg config + `KWIN_FORCE_SW_CURSOR=1` environment export | 100% visible cursor across QEMU, VirtualBox, and eDP-1/HDMI |
 | **Amnesic `toram` Boot Hygiene** | Live SquashFS copied into RAM (`toram`) with zero persistent swap leakage and `<60°C` `zoth-thermal-guard` | Zero forensic disk trace on shutdown |
-| **ZothOS-Lite Web Desktop** | `https://zothos.nullai.tech` interactive browser OS | Instant zero-install access to Zoth terminal, File Manager, and 72+ tools |
+| **ZothOS-Lite Web Desktop** | `https://zoth.tech/os` interactive browser OS | Instant zero-install access to Zoth terminal, File Manager, and 72+ tools |
 
 ## See Also
 - [[00 Home]] · [[Zoth OS]] · [[ZothOS-Lite Web Desktop]] · [[Zoth Studio]] · [[Repo vs Live OS]]"""
@@ -295,7 +295,7 @@ $$\|P_k\|_{h} \equiv 1280\text{ Bytes}, \quad \forall k, h$$
         "body": """# 📱 1nc0gn30 Sovereign Hub (`1nc0gn30.si`) & Android APK / F-Droid / Play Store Master Roadmap
 
 > [!abstract] Executive Summary
-> Engineered by **Neal Frazier Tech (`@1nc0gn30`)**, the **1nc0gn30 Sovereign Hub** unifies public web surfaces (`1nc0gn30.si`, `nealfrazier.tech`, `nullai.tech`, `757tech.pro`, `zoth.nullai.tech`, `zothos.nullai.tech`, `zothnet.nullai.tech`, `zml.nullai.tech`) with the **7-App Android APK / F-Droid / Google Play Store Master Roadmap**.
+> Engineered by **Neal Frazier Tech (`@1nc0gn30`)**, the **1nc0gn30 Sovereign Hub** unifies public web surfaces (`1nc0gn30.si`, `nealfrazier.tech`, `nullai.tech`, `757tech.pro`, `zoth.tech`, `zoth.tech/os`, `zoth.tech/net`, `zml.nullai.tech`) with the **7-App Android APK / F-Droid / Google Play Store Master Roadmap**.
 
 ## 📱 7-App Android APK / F-Droid / Google Play Store Matrix
 
@@ -325,11 +325,11 @@ BUILT_IN_TOOLS = [
             "cli_binary": "zoth-relay",
             "braille_shape": "shield",
             "apk_package": "tech.nullai.zothnet",
-            "domains": "zothnet.nullai.tech, zml.nullai.tech",
+            "domains": "zoth.tech/net, zml.nullai.tech",
             "workstation_shot": "zoth_relay_8140.jpg",
             "studio_shot": "zoth_relay_3000.jpg"
         },
-        "body": """# 🌐 ZothNet v1.2.2 (`zothnet.nullai.tech` · `zml.nullai.tech`)
+        "body": """# 🌐 ZothNet v1.2.2 (`zoth.tech/net` · `zml.nullai.tech`)
 
 > [!tip] 100% Free & Open-Access Sovereign Mesh
 > Fixed **1,280-byte Sphinx Mixnet** onion routing, **ZML (`zml.nullai.tech`)** low-bandwidth sovereign markup, **Vaelor L1 feeless DAG**, **Broadcast Mesh** channels & quick signals, **5 "Regular Joe" First Flight scenarios**, and **Android 17 PIE APK (`tech.nullai.zothnet`)** deployed across **Moto G 2025** and **VPS relay nodes**.
@@ -369,7 +369,7 @@ BUILT_IN_TOOLS = [
             "cli_binary": "zoth-civilization",
             "braille_shape": "astrolabe",
             "apk_package": "tech.nullai.worldofzoth",
-            "domains": "zoth.nullai.tech/world",
+            "domains": "zoth.tech/world",
             "workstation_shot": "zoth_civilization_8120.jpg",
             "studio_shot": "zoth_civilization_3000.jpg"
         },
@@ -412,17 +412,17 @@ BUILT_IN_TOOLS = [
             "local_port": 3000,
             "cli_binary": "zoth-os",
             "braille_shape": "tesseract",
-            "domains": "zothos.nullai.tech",
+            "domains": "zoth.tech/os",
             "workstation_shot": "zoth_os_8118.jpg",
             "studio_shot": "zoth_os_3000.jpg"
         },
-        "body": """# 🖥️ ZothOS-Lite (`zothos.nullai.tech`) & ZothOS v3.4 A100 Hardened Desktop
+        "body": """# 🖥️ ZothOS-Lite (`zoth.tech/os`) & ZothOS v3.4 A100 Hardened Desktop
 
 > [!tip] Zero-Install Browser Desktop + Hardened Debian Live ISO
 > Features **A100 Desktop Hardening**, deterministic SquashFS `~/Desktop` icons, **KDE Plasma 6 & XFCE4** sessions across 8 rooms, **Xcursor (`Xcur`) binary integrity**, `SWCursor` / `KWIN_FORCE_SW_CURSOR=1` VM cursor visibility, and amnesic `toram` RAM-disk boot hygiene.
 
 ### Step 1 — Installation (Developer & ZothOS User)
-- Verified `zothos.nullai.tech` WebGL/WASM desktop and `zoth-os` A100 ISO hardening scripts.
+- Verified `zoth.tech/os` WebGL/WASM desktop and `zoth-os` A100 ISO hardening scripts.
 ![[zoth_os_step1_install.jpg]]
 
 ### Step 2 — Loading the Tool & CLI Discovery
@@ -501,7 +501,7 @@ BUILT_IN_CANVASES = [
             "nodes": [
                 {"id": "zn-grp", "type": "group", "x": -600, "y": -320, "width": 1200, "height": 640, "label": "ZothNet v1.2.2 Sovereign Mesh Architecture", "color": "5"},
                 {"id": "zn-core", "type": "text", "x": -560, "y": -260, "width": 360, "height": 220, "color": "5", "text": "### 🔐 1,280B Sphinx Mixnet Engine\n- Fixed `1,280-byte` onion-routed packets\n- ChaCha20-Poly1305 + X25519 per-hop blinding\n- Zero packet-size or timing correlation"},
-                {"id": "zn-zml", "type": "text", "x": -160, "y": -260, "width": 350, "height": 220, "color": "3", "text": "### 🌐 ZML Sovereign Web\n- `zothnet.nullai.tech` & `zml.nullai.tech`\n- Sub-14KB deterministic Zoth Markup Language\n- Broadcast Mesh channels & 1-tap quick signals"},
+                {"id": "zn-zml", "type": "text", "x": -160, "y": -260, "width": 350, "height": 220, "color": "3", "text": "### 🌐 ZML Sovereign Web\n- `zoth.tech/net` & `zml.nullai.tech`\n- Sub-14KB deterministic Zoth Markup Language\n- Broadcast Mesh channels & 1-tap quick signals"},
                 {"id": "zn-apk", "type": "text", "x": 230, "y": -260, "width": 340, "height": 220, "color": "4", "text": "### 📱 Android 17 PIE & Relays\n- `tech.nullai.zothnet` (ARM64 PIE APK)\n- Moto G 2025 hardware edge relay node\n- Multi-region VPS mixnet relay mesh"},
                 {"id": "zn-joe", "type": "text", "x": -560, "y": 10, "width": 540, "height": 260, "color": "2", "text": "### 🧭 5 'Regular Joe' First Flight Scenarios\n1. Family Emergency Check-In\n2. Neighborhood Power Outage Mesh\n3. Private Medical/Legal Document Drop\n4. Festival / Off-Grid Group Compass\n5. Censorship-Resistant Local News Feed"},
                 {"id": "zn-vlr", "type": "file", "x": 30, "y": 10, "width": 540, "height": 260, "color": "6", "file": "Vaelor Network.md"}

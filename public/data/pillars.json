@@ -8,14 +8,14 @@
       "badge": "SPHINX 1,280B MIXNET \u00b7 ANDROID 17 PIE",
       "color": "#38bdf8",
       "domains": [
-        "zothnet.nullai.tech",
+        "zoth.tech/net",
         "zml.nullai.tech"
       ],
       "apk_package": "tech.nullai.zothnet",
       "summary": "Post-censorship sovereign mesh network combining a fixed 1,280-byte Sphinx Mixnet packet transport, Zoth Markup Language (zml.nullai.tech), Vaelor L1 feeless Account-Lattice DAG settlement, Broadcast Mesh channels & quick signals, 5 'Regular Joe' First Flight scenarios, and Android 17 PIE APK deployed across Moto G 2025 edge phones and multi-region VPS relay nodes.",
       "highlights": [
         "1,280B fixed-size Sphinx Mixnet onion packets (zero size-correlation leakage)",
-        "ZML Sovereign Web (zml.nullai.tech) & zothnet.nullai.tech portal",
+        "ZML Sovereign Web (zml.nullai.tech) & zoth.tech/net portal",
         "Vaelor L1 feeless Account-Lattice DAG ($0.00 gas, <20ms BFT finality)",
         "Broadcast Mesh channels, quick-signal beacons & 5 'Regular Joe' First Flight scenarios",
         "Android 17 PIE native APK (tech.nullai.zothnet) + Moto G 2025 & VPS relay nodes"
@@ -30,15 +30,15 @@
       "badge": "A100 DESKTOP HARDENING \u00b7 TORAM HYGIENE",
       "color": "#d4af37",
       "domains": [
-        "zothos.nullai.tech"
+        "zoth.tech/os"
       ],
       "apk_package": "tech.nullai.zothcursorz",
-      "summary": "Sovereign Preempt-RT Debian Live operating system and browser-native ZothOS-Lite Web Desktop (zothos.nullai.tech). Engineered with A100 Desktop Hardening, deterministic SquashFS desktop folder population, dual KDE Plasma 6 & XFCE4 sessions across 8 Rooms (Forge \u2192 Sanctum), Xcursor binary magic integrity, SWCursor / KWIN_FORCE_SW_CURSOR visibility, and amnesic toram RAM-disk boot hygiene.",
+      "summary": "Sovereign Preempt-RT Debian Live operating system and browser-native ZothOS-Lite Web Desktop (zoth.tech/os). Engineered with A100 Desktop Hardening, deterministic SquashFS desktop folder population, dual KDE Plasma 6 & XFCE4 sessions across 8 Rooms (Forge \u2192 Sanctum), Xcursor binary magic integrity, SWCursor / KWIN_FORCE_SW_CURSOR visibility, and amnesic toram RAM-disk boot hygiene.",
       "highlights": [
         "A100 Desktop Hardening: KDE Plasma 6 & XFCE4 deterministic ~/Desktop launchers",
         "Xcursor binary integrity (Xcur magic header validation) & SWCursor / KWIN_FORCE_SW_CURSOR=1",
         "Amnesic toram SquashFS boot hygiene with <60\u00b0C zoth-thermal-guard governor",
-        "ZothOS-Lite zero-install WebGL/WASM desktop at zothos.nullai.tech",
+        "ZothOS-Lite zero-install WebGL/WASM desktop at zoth.tech/os",
         "8 Sovereign Desktop Rooms (Ctrl+F1..F8: Forge, Lore, Matrix, Vault, Citadel, Nexus, Astral, Sanctum)"
       ],
       "canon_file": "ZothOS v3.4 & ZothOS-Lite A100 Desktop.md",
@@ -51,7 +51,7 @@
       "badge": "80 SOVEREIGN TOOLS \u00b7 PANTHEON 21 \u00b7 ADYTUM 22",
       "color": "#c084fc",
       "domains": [
-        "zoth.nullai.tech",
+        "zoth.tech",
         "http://127.0.0.1:3000"
       ],
       "apk_package": "tech.nullai.zothterm",
